@@ -89,6 +89,7 @@
           } catch (error) {}
         }
         var body = new FormData();
+        body.append("nonce", window.init.csrfNonce);
         body.append("dp", blob, blob === file ? file.name : "logo.jpg");
         var response = await fetch("/teams/me/dp", {
           method: "POST",
@@ -96,7 +97,7 @@
           headers: { "CSRF-Token": window.init.csrfNonce },
           body: body,
         });
-        note.textContent = response.ok ? "Logo saved." : "Use a PNG, JPG, WebP, or SVG under 2 MB.";
+        note.textContent = response.ok ? "Logo saved." : (response.status === 403 ? "Refresh the page, then save the logo again." : "Use a PNG, JPG, WebP, or SVG under 2 MB.");
         if (response.ok) setTimeout(function () { location.reload(); }, 400);
       });
     </script>
