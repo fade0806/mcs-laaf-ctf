@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Live standings</p>
+      <h1>{% trans %}Scoreboard{% endtrans %}</h1>
+    </header>
+
+    {% include "components/errors.html" %}
+
+    <div id="score-graph" class="nust-graph-host align-items-center" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();"></div>
+
+    <div id="scoreboard" class="nust-standings" x-data="ScoreboardList">
+      <template x-if="brackets.length && standings.length">
+        <div class="nust-brackets">
+          <button :class="{'is-on': !activeBracket}" @click="activeBracket=null">{% trans %}All{% endtrans %}</button>
+          <template x-for="bracket in brackets">
+            <button :class="{'is-on': activeBracket == bracket.id}" x-text="bracket.name" @click="activeBracket=bracket.id"></button>
+          </template>
+        </div>
+      </template>
+
+      <div class="nust-standings-head" x-show="standings.length">
+        <span>{% trans %}Place{% endtrans %}</span>
+        <span>{{ get_mode_as_word(capitalize=True) }}</span>
+        <span>{% trans %}Score{% endtrans %}</span>
+      </div>
+
+      <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true)">
+        <article class="nust-standing">
+          <b x-text="index + 1"></b>
+          <span>
+            <span x-text="standing.name"></span>
+            <template x-if="standing.bracket_name">
+              <i x-text="standing.bracket_name"></i>
+            </template>
+          </span>
+          <strong x-text="standing.score"></strong>
+        </article>
+      </template>
+
+      <p class="nust-empty" x-show="!standings.length">{% trans %}Scoreboard is empty{% endtrans %}</p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/scoreboard.js") }}
+{% endblock %}

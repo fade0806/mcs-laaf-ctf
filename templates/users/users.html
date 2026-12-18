@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Directory</p>
+      <h1>{% trans %}Users{% endtrans %}</h1>
+    </header>
+
+    {% with form = Forms.users.PublicUserSearchForm(field=field, q=q) %}
+      <form method="GET" class="nust-search">
+        {{ form.field(class="form-select") }}
+        {{ form.q(class="form-control", placeholder=form.q.description) }}
+        <button type="submit" class="nust-action nust-action-secondary" aria-label="Search">Search</button>
+      </form>
+    {% endwith %}
+
+    <div class="nust-standings-head nust-directory-head">
+      <span>{% trans %}User{% endtrans %}</span>
+      <span>{% trans %}Affiliation{% endtrans %}</span>
+      <span>{% trans %}Country{% endtrans %}</span>
+    </div>
+
+    {% for user in users.items %}
+      <article class="nust-standing nust-directory">
+        <b>{{ user.name }}</b>
+        <span>{{ user.affiliation or "—" }}</span>
+        <span>{% if user.country %}{{ lookup_country_code(user.country) }}{% else %}—{% endif %}</span>
+      </article>
+    {% else %}
+      <p class="nust-empty">No users to show</p>
+    {% endfor %}
+
+    {% if users.pages > 1 %}
+      <div class="nust-pages">
+        {% if users.page != 1 %}<a href="{{ prev_page }}">Previous</a>{% endif %}
+        <select class="page-select form-select">
+          {% for page in range(1, users.pages + 1) %}
+            <option {% if users.page == page %}selected{% endif %}>{{ page }}</option>
+          {% endfor %}
+        </select>
+        {% if users.next_num %}<a href="{{ next_page }}">Next</a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/users/list.js") }}
+{% endblock %}

@@ -3046,3 +3046,165 @@ body.sentinel-theme #scoreboard > .col-md-12 h3 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+.nust-sheet {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto 2.5rem;
+  padding-top: 0.4rem;
+}
+
+.nust-sheet-head p {
+  margin: 0 0 0.35rem;
+  color: #f22d3d !important;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nust-sheet-head h1 {
+  margin: 0 0 1.1rem;
+  color: #fff !important;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.nust-sheet-head h1::after {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.7rem;
+  content: "";
+  background: #8ec8ff;
+}
+
+.nust-search {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.nust-standings-head,
+.nust-standing {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 120px;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.nust-directory-head,
+.nust-directory {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+}
+
+.nust-standings-head {
+  padding: 0 1rem 0.45rem;
+  color: #8ec8ff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nust-standing {
+  margin-bottom: 0.55rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(142, 200, 255, 0.22);
+  border-left: 3px solid #f22d3d;
+  background: rgba(16, 19, 26, 0.92);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.nust-standing b,
+.nust-standing strong {
+  color: #fff;
+  font-weight: 800;
+}
+
+.nust-standing span,
+.nust-standing i {
+  color: #e7edf6;
+  font-style: normal;
+}
+
+.nust-standing i {
+  display: inline-block;
+  margin-left: 0.55rem;
+  color: #8ec8ff;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nust-empty,
+.nust-note,
+.nust-pages {
+  color: #e7edf6;
+}
+
+.nust-empty {
+  padding: 1.5rem 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nust-note {
+  margin-bottom: 0.8rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid rgba(242, 45, 61, 0.35);
+  background: #10131a;
+}
+
+.nust-note h2 {
+  margin: 0 0 0.4rem;
+  color: #fff !important;
+  font-size: 1.2rem;
+}
+
+.nust-brackets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.nust-brackets button {
+  min-height: 38px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(142, 200, 255, 0.45);
+  background: transparent;
+  color: #e7edf6;
+  font-weight: 700;
+}
+
+.nust-brackets button.is-on {
+  border-color: #f22d3d;
+  background: #f22d3d;
+  color: #fff;
+}
+
+.nust-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.nust-pages .form-select {
+  width: auto;
+}
+
+@media (max-width: 720px) {
+  .nust-search,
+  .nust-standings-head,
+  .nust-standing,
+  .nust-directory-head,
+  .nust-directory {
+    grid-template-columns: 1fr;
+  }
+}

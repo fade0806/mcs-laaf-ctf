@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Directory</p>
+      <h1>{% trans %}Teams{% endtrans %}</h1>
+    </header>
+
+    {% with form = Forms.teams.PublicTeamSearchForm(field=field, q=q) %}
+      <form method="GET" class="nust-search">
+        {{ form.field(class="form-select") }}
+        {{ form.q(class="form-control", placeholder="Search for matching teams") }}
+        <button type="submit" class="nust-action nust-action-secondary" aria-label="Search">Search</button>
+      </form>
+    {% endwith %}
+
+    <div class="nust-standings-head nust-directory-head">
+      <span>{% trans %}Team{% endtrans %}</span>
+      <span>{% trans %}Affiliation{% endtrans %}</span>
+      <span>{% trans %}Country{% endtrans %}</span>
+    </div>
+
+    {% for team in teams.items %}
+      <article class="nust-standing nust-directory">
+        <b>{{ team.name }}</b>
+        <span>{{ team.affiliation or "—" }}</span>
+        <span>{% if team.country %}{{ lookup_country_code(team.country) }}{% else %}—{% endif %}</span>
+      </article>
+    {% else %}
+      <p class="nust-empty">No teams to show</p>
+    {% endfor %}
+
+    {% if teams.pages > 1 %}
+      <div class="nust-pages">
+        {% if teams.page != 1 %}<a href="{{ prev_page }}">Previous</a>{% endif %}
+        <select class="page-select form-select">
+          {% for page in range(1, teams.pages + 1) %}
+            <option {% if teams.page == page %}selected{% endif %}>{{ page }}</option>
+          {% endfor %}
+        </select>
+        {% if teams.next_num %}<a href="{{ next_page }}">Next</a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/teams/list.js") }}
+{% endblock %}

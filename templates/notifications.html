@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="nust-sheet">
+    <header class="nust-sheet-head">
+      <p>Arena feed</p>
+      <h1>{% trans %}Notifications{% endtrans %}</h1>
+    </header>
+
+    {% if not notifications %}
+      <p class="nust-empty">{% trans %}There are no notifications yet{% endtrans %}</p>
+    {% endif %}
+
+    {% for notification in notifications %}
+      <article class="nust-note">
+        <h2>{{ notification.title }}</h2>
+        <div>{{ notification.html | safe }}</div>
+        <time data-time="{{ notification.date | isoformat }}"></time>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/notifications.js") }}
+{% endblock %}
