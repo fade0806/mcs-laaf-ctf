@@ -3459,7 +3459,7 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot strong {
-  top: 76.2%;
+  top: 78%;
   left: 16%;
   right: 16%;
   font-size: clamp(0.68rem, 1.3vw, 1rem);
@@ -3467,11 +3467,18 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot em {
-  top: 87.6%;
-  left: 38%;
-  right: 26%;
+  top: 88%;
+  left: 34%;
+  right: 30%;
   font-size: clamp(0.64rem, 1.1vw, 0.92rem);
 }
+
+.nust-podium-slot.is-1 strong { top: 78%; }
+.nust-podium-slot.is-1 em { top: 88%; }
+.nust-podium-slot.is-2 strong { top: 80.4%; }
+.nust-podium-slot.is-2 em { top: 89.8%; }
+.nust-podium-slot.is-3 strong { top: 73.7%; }
+.nust-podium-slot.is-3 em { top: 86.8%; }
 
 .nust-podium-slot .dp {
   position: absolute;
