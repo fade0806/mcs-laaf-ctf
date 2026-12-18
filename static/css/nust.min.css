@@ -2860,6 +2860,51 @@ body.sentinel-theme .sentinel-nav .sentinel-user {
   border-radius: 50% !important;
 }
 
+.sentinel-nav .nust-bell {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  padding: 0 !important;
+  border: 1.5px solid rgba(244, 246, 250, 0.28) !important;
+  border-radius: 50%;
+  color: #f4f6fa !important;
+  line-height: 0;
+}
+
+.sentinel-nav .nust-bell::after {
+  display: none;
+}
+
+.sentinel-nav .nust-bell svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.sentinel-nav .nust-unread {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f22d3d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
 /* Replace the stock page chrome: no banner, no striped grid, no default cards. */
 body.sentinel-theme .jumbotron {
   max-width: 1180px;

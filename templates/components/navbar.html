@@ -14,6 +14,7 @@
           <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
         {% endfor %}
         {% if Configs.account_visibility != 'admins' %}
+          <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
           {% if Configs.user_mode == 'teams' %}
             <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
           {% endif %}
@@ -25,14 +26,13 @@
       </nav>
       <div class="sentinel-nav-auth">
         {% if authed() %}
-          {% if is_admin() %}
-            <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin Panel{% endtrans %}</a>
-          {% endif %}
-          <a class="nav-link {{ 'is-on' if path.startswith('/notifications') else '' }}" href="{{ url_for('views.notifications') }}">
-            {% trans %}Notifications{% endtrans %}
-            <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger"></span>
+          <a class="nav-link nust-bell {{ 'is-on' if path.startswith('/notifications') else '' }}" href="{{ url_for('views.notifications') }}" aria-label="{% trans %}Notifications{% endtrans %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.2 1.3 5.6 1.3 5.6H4.9s1.3-1.4 1.3-5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+              <path d="M10 18.2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+            </svg>
+            <span class="nust-unread" x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" x-cloak></span>
           </a>
-          <a class="nav-link {{ 'is-on' if path.startswith('/settings') else '' }}" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
           <div class="relative">
             <button type="button" class="nav-link sentinel-user" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -42,9 +42,13 @@
             </button>
             <ul class="dropdown-menu dropdown-menu-end sentinel-pop">
               <li><span class="dropdown-item nust-account-email">{{ User.email }}</span></li>
+              {% if is_admin() %}
+                <li><a class="dropdown-item" href="{{ url_for('admin.view') }}">{% trans %}Admin Panel{% endtrans %}</a></li>
+              {% endif %}
               {% if Configs.user_mode == 'teams' %}
                 <li><a class="dropdown-item" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a></li>
               {% endif %}
+              <li><a class="dropdown-item" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a></li>
             </ul>
           </div>
