@@ -13,12 +13,6 @@
         {% for page in Plugins.user_menu_pages %}
           <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
         {% endfor %}
-        {% if Configs.account_visibility != 'admins' %}
-          <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
-          {% if Configs.user_mode == 'teams' %}
-            <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
-          {% endif %}
-        {% endif %}
         {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
           <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
         {% endif %}
