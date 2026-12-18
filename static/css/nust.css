@@ -2950,7 +2950,8 @@ body.sentinel-theme .category-header h3 {
 body.sentinel-theme button.challenge-button {
   min-height: 124px;
   border-radius: 0 !important;
-  background: #10131a !important;
+  background: #161015 !important;
+  border: 1px solid rgba(242, 45, 61, 0.85) !important;
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
 }
 
@@ -2963,12 +2964,32 @@ body.sentinel-theme button.challenge-button p {
 }
 
 body.sentinel-theme button.challenge-button span {
-  color: #8ec8ff !important;
+  color: #ff8b96 !important;
   font-weight: 700;
 }
 
-body.sentinel-theme .challenge-solved {
-  box-shadow: inset 0 0 0 1px rgba(20, 210, 160, 0.7) !important;
+body.sentinel-theme button.challenge-button.challenge-solved {
+  background: linear-gradient(165deg, #0c241e, #145744) !important;
+  border: 1px solid #3ee0b0 !important;
+  box-shadow: none !important;
+}
+
+body.sentinel-theme button.challenge-button.challenge-solved p {
+  color: #e9fff7 !important;
+}
+
+body.sentinel-theme button.challenge-button.challenge-solved span {
+  color: #3ee0b0 !important;
+}
+
+body.sentinel-theme button.challenge-button.challenge-solved .challenge-inner::after {
+  display: block;
+  margin-top: 0.5rem;
+  content: "SOLVED";
+  color: #3ee0b0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
 body.sentinel-theme .modal-content {
