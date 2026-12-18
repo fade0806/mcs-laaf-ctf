@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% set front = request.path.rstrip('/') == (request.script_root or '').rstrip('/') %}
+  {% if front %}
+    <section class="nust-hero">
+      <div class="container nust-hero-layout">
+        <div>
+          <p class="nust-status">NUST MCS CYBER OPERATIONS // LIVE</p>
+          <p class="nust-kicker">THE NEXT GENERATION OF CYBER OPERATORS</p>
+          <h1><span>NUST</span> <span class="mcs">MCS</span> <span class="ctf">CTF</span></h1>
+          <p class="nust-tag">THINK. EXPLOIT. DEFEND. CAPTURE.</p>
+          <p class="nust-copy">Step into a competitive cybersecurity arena where technical knowledge meets practical challenges. Explore vulnerabilities, solve complex problems, and sharpen your skills through hands-on CTF challenges.</p>
+          <p class="nust-copy">Presented by NUST MCS. Hosted and powered by SentinalsPrime.</p>
+          <div class="nust-actions">
+            <a class="nust-btn nust-btn-red" href="{{ url_for('challenges.listing') }}">Enter the Arena</a>
+            <a class="nust-btn nust-btn-line" href="{{ url_for('scoreboard.listing') }}">View Scoreboard</a>
+          </div>
+          <p class="nust-micro">ANALYZE · EXPLOIT · DEFEND · CAPTURE</p>
+        </div>
+        <div class="nust-seals">
+          <figure>
+            <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/nust.png') }}" alt="NUST">
+            <figcaption>NUST</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/mcs.png') }}" alt="MCS">
+            <figcaption>MCS</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  {% if content %}
+    <div class="container nust-page">
+      {{ content | safe }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}
