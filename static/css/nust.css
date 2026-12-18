@@ -3412,3 +3412,37 @@ body[data-path="/user"] .jumbotron h1::after {
   left: 30%;
   font-size: clamp(0.68rem, 1.2vw, 1rem);
 }
+
+.nust-podium-slot .dp {
+  position: absolute;
+  top: 45.6%;
+  left: 50%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translateX(-50%);
+}
+
+.nust-dp h2 {
+  margin: 0 0 0.35rem;
+  color: #fff !important;
+  font-size: 1.4rem;
+}
+
+.nust-dp p,
+.nust-dp-note {
+  color: #d0d6e0 !important;
+}
+
+.nust-dp form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.nust-dp .nust-search-btn {
+  width: auto;
+  padding: 0 1.1rem;
+}

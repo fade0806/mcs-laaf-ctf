@@ -27,6 +27,7 @@
         <div class="nust-podium-slots">
           <template x-for="standing in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(0, 3)" :key="standing.id">
             <div class="nust-podium-slot">
+              <img class="dp" :src="'/teams/' + standing.id + '/dp'" alt="" @error="$el.remove()">
               <strong x-text="standing.name"></strong>
               <em x-text="standing.score"></em>
             </div>
@@ -42,15 +43,15 @@
         </div>
       </template>
 
-      <div class="nust-standings-head" x-show="standings.length">
+      <div class="nust-standings-head" x-show="standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).length > 3">
         <span>{% trans %}Place{% endtrans %}</span>
         <span>{{ get_mode_as_word(capitalize=True) }}</span>
         <span>{% trans %}Score{% endtrans %}</span>
       </div>
 
-      <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true)">
+      <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(3)">
         <article class="nust-standing">
-          <b x-text="index + 1"></b>
+          <b x-text="index + 4"></b>
           <span>
             <span x-text="standing.name"></span>
             <template x-if="standing.bracket_name">

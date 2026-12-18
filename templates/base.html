@@ -47,6 +47,30 @@
 <main class="nx-main" role="main">
   {% block content %}
   {% endblock %}
+  {% if request.path == '/team' and Team.id %}
+    <section class="nust-sheet nust-dp">
+      <h2>Team display picture</h2>
+      <p>The captain can upload a picture. It shows in the circle on the top-three cards.</p>
+      <form id="nust-dp-form">
+        <input type="file" name="dp" accept="image/png,image/jpeg,image/webp" required>
+        <button class="nust-search-btn" type="submit">Upload</button>
+        <p class="nust-dp-note" role="status"></p>
+      </form>
+    </section>
+    <script>
+      document.getElementById("nust-dp-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var note = event.target.querySelector(".nust-dp-note");
+        var response = await fetch("/teams/me/dp", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "CSRF-Token": window.init.csrfNonce },
+          body: new FormData(event.target),
+        });
+        note.textContent = response.ok ? "Picture saved." : "Only the team captain can upload a PNG, JPG, or WebP under 2 MB.";
+      });
+    </script>
+  {% endif %}
 </main>
 
 {% include "components/snackbar.html" %}
