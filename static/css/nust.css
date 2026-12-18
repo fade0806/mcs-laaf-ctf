@@ -2755,3 +2755,59 @@ body.sentinel-theme hr {
   border-color: rgba(255, 255, 255, 0.1);
   opacity: 1;
 }
+
+/* Same field and type as the homepage, on every core page. */
+body.sentinel-theme {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(133, 18, 35, 0.22), transparent 32rem),
+    radial-gradient(ellipse at 82% 42%, rgba(20, 87, 165, 0.18), transparent 28rem),
+    linear-gradient(115deg, #08080d 0%, #0c0a10 48%, #070a11 100%) !important;
+  color: #e7edf6 !important;
+  font-family: Barlow, "Segoe UI", sans-serif !important;
+}
+
+body.sentinel-theme main.nx-main,
+body.sentinel-theme .jumbotron,
+body.sentinel-theme .container,
+body.sentinel-theme .container-fluid {
+  background: transparent !important;
+  color: #e7edf6;
+  font-family: Barlow, "Segoe UI", sans-serif;
+}
+
+body.sentinel-theme h1,
+body.sentinel-theme h2,
+body.sentinel-theme h3,
+body.sentinel-theme h4,
+body.sentinel-theme .jumbotron h1 {
+  color: #fff !important;
+  font-family: Barlow, "Segoe UI", sans-serif !important;
+  font-weight: 800;
+}
+
+body.sentinel-theme p,
+body.sentinel-theme li,
+body.sentinel-theme label,
+body.sentinel-theme .form-label,
+body.sentinel-theme td,
+body.sentinel-theme th,
+body.sentinel-theme .challenge-button,
+body.sentinel-theme .challenge-button span {
+  color: #e7edf6 !important;
+  font-family: Barlow, "Segoe UI", sans-serif;
+}
+
+body.sentinel-theme .text-muted,
+body.sentinel-theme .text-secondary,
+body.sentinel-theme small,
+body.sentinel-theme .form-text {
+  color: #b7bec8 !important;
+}
+
+body.sentinel-theme a:not(.nav-link):not(.nust-action):not(.btn) {
+  color: #8ec8ff;
+}
+
+body.sentinel-theme a:not(.nav-link):not(.nust-action):not(.btn):hover {
+  color: #fff;
+}
