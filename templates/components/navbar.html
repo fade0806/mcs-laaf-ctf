@@ -32,9 +32,6 @@
             {% trans %}Notifications{% endtrans %}
             <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger"></span>
           </a>
-          {% if Configs.user_mode == 'teams' %}
-            <a class="nav-link {{ 'is-on' if path == '/team' else '' }}" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
-          {% endif %}
           <a class="nav-link {{ 'is-on' if path.startswith('/settings') else '' }}" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
           <div class="relative">
             <button type="button" class="nav-link sentinel-user" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
@@ -45,6 +42,9 @@
             </button>
             <ul class="dropdown-menu dropdown-menu-end sentinel-pop">
               <li><span class="dropdown-item nust-account-email">{{ User.email }}</span></li>
+              {% if Configs.user_mode == 'teams' %}
+                <li><a class="dropdown-item" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a></li>
+              {% endif %}
               <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a></li>
             </ul>
           </div>
