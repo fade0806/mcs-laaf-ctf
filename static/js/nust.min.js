@@ -162,12 +162,25 @@
             map[row.account_id] = { pos: row.pos, score: row.score };
           });
         }
-        sheet.querySelectorAll(".nust-directory[data-id]").forEach(function (row) {
+        var items = Array.prototype.slice.call(sheet.querySelectorAll(".nust-directory[data-id]"));
+        items.forEach(function (row) {
           var hit = map[row.getAttribute("data-id")];
+          row.dataset.score = String(hit ? Number(hit.score) || 0 : 0);
+        });
+        items.sort(function (a, b) {
+          return Number(b.dataset.score) - Number(a.dataset.score);
+        });
+        var head = sheet.querySelector(".nust-directory-head");
+        var after = head;
+        items.forEach(function (row, index) {
           var rank = row.querySelector(".nust-rank");
           var points = row.querySelector(".nust-points");
-          if (rank) rank.textContent = hit ? hit.pos : "—";
-          if (points) points.textContent = hit ? hit.score : 0;
+          if (rank) rank.textContent = index + 1;
+          if (points) points.textContent = row.dataset.score;
+          if (after && after.parentNode) {
+            after.parentNode.insertBefore(row, after.nextSibling);
+            after = row;
+          }
         });
       })
       .catch(function () {});

@@ -3596,8 +3596,8 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-directory-head.nust-standings-head,
 .nust-directory.nust-standing {
   display: grid !important;
-  grid-template-columns: 5rem minmax(0, 1fr) 6.5rem !important;
-  column-gap: 1.5rem !important;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem !important;
+  column-gap: 1.25rem !important;
   align-items: center !important;
   padding-right: 1.35rem !important;
   padding-left: 1.35rem !important;
@@ -3616,27 +3616,32 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-directory-head span,
-.nust-directory > b,
 .nust-directory > span {
+  min-width: 0;
   width: 100%;
 }
 
-.nust-directory-head span:nth-child(1),
-.nust-directory > b {
-  text-align: left !important;
-  justify-self: start;
+.nust-directory .nust-rank,
+.nust-directory-head span:nth-child(1) {
+  text-align: center !important;
+  justify-self: stretch;
+  font-variant-numeric: tabular-nums;
 }
 
-.nust-directory-head span:nth-child(2),
-.nust-directory > span:nth-child(2) {
+.nust-directory .nust-name,
+.nust-directory-head span:nth-child(2) {
   text-align: left !important;
-  justify-self: start;
+  justify-self: stretch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.nust-directory-head span:nth-child(3),
-.nust-directory > span:nth-child(3) {
+.nust-directory .nust-points,
+.nust-directory-head span:nth-child(3) {
   text-align: right !important;
-  justify-self: end;
+  justify-self: stretch;
+  font-variant-numeric: tabular-nums;
 }
 
 .sentinel-pop {

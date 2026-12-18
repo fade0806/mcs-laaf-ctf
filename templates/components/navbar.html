@@ -10,16 +10,21 @@
         </span>
       </a>
       <nav class="sentinel-nav-links" aria-label="Primary">
-        {% for page in Plugins.user_menu_pages %}
-          <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
-        {% endfor %}
-        {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
-          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
-        {% endif %}
-        <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
         {% if authed() and is_admin() %}
           <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
           <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
+          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+        {% else %}
+          {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
+            <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+          {% endif %}
+          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+        {% endif %}
+        {% for page in Plugins.user_menu_pages %}
+          <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
+        {% endfor %}
+        {% if authed() and is_admin() %}
           <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin{% endtrans %}</a>
         {% endif %}
       </nav>
@@ -41,12 +46,12 @@
                 </svg>
               </summary>
               <div class="sentinel-pop">
-                <a href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
+                <a href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
                 {% if Configs.user_mode == 'teams' %}
                   <a href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
                 {% endif %}
+                <a href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
                 <a href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a>
-                <a href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
               </div>
             </details>
           {% else %}

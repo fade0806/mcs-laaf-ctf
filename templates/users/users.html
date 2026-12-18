@@ -23,8 +23,8 @@
 
     {% for user in users.items %}
       <article class="nust-standing nust-directory" data-id="{{ user.id }}">
-        <b class="nust-rank">—</b>
-        <span>{{ user.name }}</span>
+        <span class="nust-rank">—</span>
+        <span class="nust-name">{{ user.name }}</span>
         <span class="nust-points">0</span>
       </article>
     {% else %}
