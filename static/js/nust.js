@@ -118,57 +118,12 @@
       .catch(function () {});
   }
 
-  function hiddenTeams() {
-    var hidden = {};
-    var box = document.getElementById("nust-team-picks");
-    if (!box) return hidden;
-    box.querySelectorAll("button[aria-pressed='false']").forEach(function (btn) {
-      hidden[btn.dataset.team] = true;
-    });
-    return hidden;
-  }
-
-  function teamPicks() {
-    var box = document.getElementById("nust-team-picks");
-    if (!box) return;
-    var names = Array.prototype.map.call(document.querySelectorAll("#scoreboard .nust-standing"), function (row) {
-      var label = row.querySelector("span");
-      return label ? label.textContent.replace(/\s+/g, " ").trim() : "";
-    }).filter(Boolean);
-    if (box.dataset.names === names.join("|") && box.childElementCount) return;
-    var off = hiddenTeams();
-    box.dataset.names = names.join("|");
-    box.textContent = "";
-    names.forEach(function (name) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "nust-pick";
-      btn.dataset.team = name;
-      btn.setAttribute("aria-pressed", off[name] ? "false" : "true");
-      btn.textContent = name;
-      btn.addEventListener("click", function () {
-        var on = btn.getAttribute("aria-pressed") === "true";
-        btn.setAttribute("aria-pressed", on ? "false" : "true");
-        limitStandings();
-      });
-      box.appendChild(btn);
-    });
-  }
-
   function limitStandings() {
-    teamPicks();
     var select = document.getElementById("nust-limit");
     if (!select) return;
     var count = Number(select.value);
-    var hidden = hiddenTeams();
     var shown = 0;
     document.querySelectorAll("#scoreboard .nust-standing").forEach(function (row) {
-      var label = row.querySelector("span");
-      var name = label ? label.textContent.replace(/\s+/g, " ").trim() : "";
-      if (hidden[name]) {
-        row.hidden = true;
-        return;
-      }
       shown += 1;
       row.hidden = count > 0 && shown > count;
     });
