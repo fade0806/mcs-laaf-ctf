@@ -3501,11 +3501,11 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot.is-1 strong { top: 80%; background: none; }
-.nust-podium-slot.is-1 em { top: 89.2%; background: none; }
+.nust-podium-slot.is-1 em { top: 87.6%; background: none; }
 .nust-podium-slot.is-2 strong { top: 83.6%; background: none; }
-.nust-podium-slot.is-2 em { top: 91.4%; background: none; }
+.nust-podium-slot.is-2 em { top: 89.8%; background: none; }
 .nust-podium-slot.is-3 strong { top: 75.4%; background: none; }
-.nust-podium-slot.is-3 em { top: 85.6%; background: none; }
+.nust-podium-slot.is-3 em { top: 84%; background: none; }
 
 .nust-podium-slot .dp {
   position: absolute;
