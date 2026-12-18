@@ -76,13 +76,17 @@
         event.preventDefault();
         var note = event.target.querySelector(".nust-dp-note");
         var file = event.target.dp.files[0];
-        var blob = await shrinkLogo(file);
-        if (!blob || blob.size > 200 * 1024) {
-          note.textContent = "Use a normal photo. The logo is saved at 512 pixels.";
+        if (!file || file.size > 2 * 1024 * 1024) {
+          note.textContent = "Use a PNG, JPG, or WebP under 2 MB.";
           return;
         }
+        var blob = file;
+        try {
+          var shrunk = await shrinkLogo(file);
+          if (shrunk && shrunk.size) blob = shrunk;
+        } catch (error) {}
         var body = new FormData();
-        body.append("dp", blob, "logo.jpg");
+        body.append("dp", blob, blob === file ? file.name : "logo.jpg");
         var response = await fetch("/teams/me/dp", {
           method: "POST",
           credentials: "same-origin",

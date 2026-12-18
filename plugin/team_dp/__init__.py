@@ -10,7 +10,7 @@ ALLOWED = {
     "image/jpeg": "jpg",
     "image/webp": "webp",
 }
-MAX_BYTES = 200 * 1024
+MAX_BYTES = 2 * 1024 * 1024
 
 
 def _folder():
@@ -52,6 +52,10 @@ def load(app):
         if upload is None or not upload.filename:
             abort(400)
         ext = ALLOWED.get(upload.mimetype)
+        if ext is None and upload.filename and "." in upload.filename:
+            ext = {"png": "png", "jpg": "jpg", "jpeg": "jpg", "webp": "webp"}.get(
+                upload.filename.rsplit(".", 1)[-1].lower()
+            )
         if ext is None:
             abort(400)
         data = upload.read(MAX_BYTES + 1)
