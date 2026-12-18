@@ -58,6 +58,26 @@
 
 {% include "components/notifications.html" %}
 
+<script>
+  (function () {
+    function unlink(node) {
+      node.querySelectorAll("a[href]").forEach(function (link) {
+        var path = link.pathname || "";
+        if (!/^\/users\/\d+/.test(path) && !/^\/teams\/\d+/.test(path)) return;
+        var text = document.createElement("span");
+        text.innerHTML = link.innerHTML;
+        link.replaceWith(text);
+      });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      unlink(document);
+      var main = document.querySelector("main");
+      if (!main) return;
+      new MutationObserver(function () { unlink(main); }).observe(main, { childList: true, subtree: true });
+    });
+  })();
+</script>
+
 {% block scripts %}
   {{ Assets.js("assets/js/page.js") }}
 {% endblock %}
