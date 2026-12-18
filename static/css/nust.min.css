@@ -2811,3 +2811,36 @@ body.sentinel-theme a:not(.nav-link):not(.nust-action):not(.btn) {
 body.sentinel-theme a:not(.nav-link):not(.nust-action):not(.btn):hover {
   color: #fff;
 }
+
+/* Login sits in the open space instead of leaving a blank band under the card. */
+body.sentinel-theme .nust-auth {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 200px);
+  padding: 1.25rem 1rem 1.5rem;
+}
+
+body.sentinel-theme .nust-card {
+  width: min(520px, 100%);
+}
+
+body.sentinel-theme .nust-auth-lead {
+  margin: 0.35rem 0 1.15rem;
+  color: #b7bec8 !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* The core stylesheet was wiping the select arrow. Put it back. */
+body.sentinel-theme select.form-select,
+body.sentinel-theme select.page-select {
+  appearance: none;
+  background-color: #0b0d12 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23e7edf6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 14px 10px !important;
+  padding-right: 2.2rem !important;
+}
