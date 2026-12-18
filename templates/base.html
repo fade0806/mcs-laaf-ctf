@@ -53,7 +53,7 @@
       <p>Only the captain can change the picture in the scoreboard circle.</p>
       <img src="/teams/{{ Team.id }}/dp" alt="" onerror="this.style.display='none'">
       <form id="nust-dp-form">
-        <input type="file" name="dp" accept="image/png,image/jpeg,image/webp" required>
+        <input type="file" name="dp" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" required>
         <button class="nust-search-btn" type="submit">Save logo</button>
         <p class="nust-dp-note" role="status"></p>
       </form>
@@ -77,14 +77,17 @@
         var note = event.target.querySelector(".nust-dp-note");
         var file = event.target.dp.files[0];
         if (!file || file.size > 2 * 1024 * 1024) {
-          note.textContent = "Use a PNG, JPG, or WebP under 2 MB.";
+          note.textContent = "Use a PNG, JPG, WebP, or SVG under 2 MB.";
           return;
         }
+        var svg = file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
         var blob = file;
-        try {
-          var shrunk = await shrinkLogo(file);
-          if (shrunk && shrunk.size) blob = shrunk;
-        } catch (error) {}
+        if (!svg) {
+          try {
+            var shrunk = await shrinkLogo(file);
+            if (shrunk && shrunk.size) blob = shrunk;
+          } catch (error) {}
+        }
         var body = new FormData();
         body.append("dp", blob, blob === file ? file.name : "logo.jpg");
         var response = await fetch("/teams/me/dp", {
@@ -93,7 +96,7 @@
           headers: { "CSRF-Token": window.init.csrfNonce },
           body: body,
         });
-        note.textContent = response.ok ? "Logo saved." : "Use a PNG or JPG under 2 MB.";
+        note.textContent = response.ok ? "Logo saved." : "Use a PNG, JPG, WebP, or SVG under 2 MB.";
         if (response.ok) setTimeout(function () { location.reload(); }, 400);
       });
     </script>
