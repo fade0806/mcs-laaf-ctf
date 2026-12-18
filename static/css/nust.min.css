@@ -3659,30 +3659,50 @@ body.sentinel-theme #language {
 
 #scoreboard .nust-standings-head,
 #scoreboard .nust-standing {
-  grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) 88px !important;
-  column-gap: 1rem !important;
+  display: grid !important;
+  grid-template-columns: 4.25rem minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 1.2fr) 4.25rem !important;
+  column-gap: 1.75rem !important;
+  align-items: center !important;
+  box-sizing: border-box;
+  padding-right: 1.4rem !important;
+  padding-left: 1.4rem !important;
+  clip-path: none !important;
+}
+
+#scoreboard .nust-standings-head {
+  border: 1px solid transparent;
+}
+
+#scoreboard .nust-standings-head > span,
+#scoreboard .nust-standing > b,
+#scoreboard .nust-standing > span,
+#scoreboard .nust-standing > strong {
+  min-width: 0;
+  width: 100%;
+  text-align: left !important;
+  justify-self: stretch;
 }
 
 #scoreboard .nust-col-aff,
-#scoreboard .nust-standings-head span:nth-child(3) {
-  text-align: center !important;
-}
-
 #scoreboard .nust-col-country,
-#scoreboard .nust-standings-head span:nth-child(4) {
-  text-align: right !important;
+#scoreboard .nust-standings-head > span:nth-child(3),
+#scoreboard .nust-standings-head > span:nth-child(4) {
+  text-align: left !important;
 }
 
-#scoreboard .nust-standings-head span:last-child,
+#scoreboard .nust-standings-head > span:last-child,
 #scoreboard .nust-standing > strong {
   text-align: right !important;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {
   #scoreboard .nust-standings-head,
   #scoreboard .nust-standing {
-    grid-template-columns: 32px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr) 52px !important;
-    column-gap: 0.4rem !important;
+    grid-template-columns: 2rem minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) 2.6rem !important;
+    column-gap: 0.55rem !important;
+    padding-right: 0.7rem !important;
+    padding-left: 0.7rem !important;
     font-size: 0.78rem;
   }
 }
