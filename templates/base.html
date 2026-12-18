@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>{{ title or Configs.ctf_name }}</title>
+  <title>{% if title and title != Configs.ctf_name %}{{ title }} — {% endif %}NUST MCS CTF</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" type="image/png">
