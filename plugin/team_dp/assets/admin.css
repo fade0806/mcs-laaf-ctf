@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&display=swap");
+
+.navbar.navbar-dark {
+  background: #07080c !important;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #f22d3d, #8ec8ff) 1;
+  font-family: Barlow, sans-serif;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  max-width: none;
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  margin-right: 1.4rem;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+.navbar-brand::after {
+  color: #fff;
+  content: "NUST MCS CTF";
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.navbar-nav {
+  align-items: center;
+}
+
+.navbar .nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  color: #e7edf6 !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: #ff6070 !important;
+}
+
+.navbar .dropdown-menu {
+  background: #10131a;
+  border: 1px solid rgba(142, 200, 255, 0.35);
+}
+
+.navbar .dropdown-item {
+  color: #e7edf6;
+  font-family: Barlow, sans-serif;
+  font-weight: 700;
+}
+
+.navbar .dropdown-item:hover {
+  background: rgba(242, 45, 61, 0.18);
+  color: #fff;
+}

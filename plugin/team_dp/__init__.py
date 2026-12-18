@@ -28,6 +28,17 @@ def _path(team_id):
 
 
 def load(app):
+    try:
+        from CTFd.plugins import (
+            register_admin_plugin_stylesheet,
+            register_plugin_assets_directory,
+        )
+
+        register_plugin_assets_directory(app, base_path="/plugins/team_dp/assets/")
+        register_admin_plugin_stylesheet("/plugins/team_dp/assets/admin.css")
+    except Exception:
+        pass
+
     @app.route("/teams/me/dp", methods=["POST"])
     @authed_only
     def upload_team_dp():

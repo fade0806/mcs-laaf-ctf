@@ -3458,3 +3458,32 @@ body[data-path="/user"] .jumbotron h1::after {
   cursor: default;
   pointer-events: none;
 }
+
+.nust-directory-head.nust-standings-head,
+.nust-directory.nust-standing {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+  column-gap: 1.5rem !important;
+  align-items: center !important;
+  padding-right: 1.35rem !important;
+  padding-left: 1.35rem !important;
+  clip-path: none !important;
+  border-left: 0 !important;
+}
+
+.nust-directory-head.nust-standings-head {
+  padding-top: 0 !important;
+  padding-bottom: 0.45rem !important;
+}
+
+.nust-directory.nust-standing {
+  padding-top: 0.95rem !important;
+  padding-bottom: 0.95rem !important;
+}
+
+.nust-directory-head span,
+.nust-directory > b,
+.nust-directory > span {
+  text-align: left !important;
+  justify-self: start;
+}
