@@ -190,5 +190,7 @@
       fitPodiumNames();
     }).observe(main, { childList: true, subtree: true });
     limitStandings();
+    fitPodiumNames();
+    setTimeout(fitPodiumNames, 400);
   });
 })();
