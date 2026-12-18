@@ -3576,3 +3576,48 @@ body[data-path="/user"] .jumbotron h1::after {
   color: #8ec8ff !important;
   text-transform: none;
 }
+
+.nust-podium-slot strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body.sentinel-theme .modal .submit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+body.sentinel-theme .modal .submit-row > [class*="col-"] {
+  width: auto;
+  padding: 0;
+}
+
+body.sentinel-theme .modal .submit-row > :first-child {
+  flex: 1 1 auto;
+}
+
+body.sentinel-theme #challenge-input {
+  width: 100%;
+  min-height: 46px;
+}
+
+body.sentinel-theme #challenge-submit {
+  min-width: 140px;
+  min-height: 46px;
+  background: linear-gradient(112deg, #a91427, #ed293b 58%, #ff4652) !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.sentinel-theme .challenge-ratings,
+body.sentinel-theme .mb-3:has(#language),
+body.sentinel-theme label[for="language"],
+body.sentinel-theme #language {
+  display: none !important;
+}
