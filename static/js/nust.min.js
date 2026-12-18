@@ -120,25 +120,17 @@
 
   function fitPodiumNames() {
     document.querySelectorAll("#scoreboard .nust-podium-slot strong").forEach(function (node) {
-      if (node.clientWidth < 8) return;
-      node.style.display = "";
+      if (node.clientWidth < 8 || node.clientHeight < 8) return;
+      node.style.display = "flex";
       node.style.whiteSpace = "nowrap";
-      node.style.fontSize = "";
-      node.style.letterSpacing = "";
-      node.style.lineHeight = "";
-      if (node.scrollWidth <= node.clientWidth + 1) return;
-      node.style.display = "block";
-      node.style.whiteSpace = "normal";
       node.style.letterSpacing = "0";
-      node.style.lineHeight = "1.05";
-      node.style.textAlign = "center";
-      var size = Math.min(parseFloat(getComputedStyle(node).fontSize) || 13, 11);
+      node.style.lineHeight = "1";
+      node.style.transform = "none";
+      var size = parseFloat(getComputedStyle(node).fontSize) || 14;
       node.style.fontSize = size + "px";
-      var limit = size * 2.15;
-      while (node.scrollHeight > limit + 1 && size > 8) {
+      while (node.scrollWidth > node.clientWidth + 1 && size > 8) {
         size -= 0.5;
         node.style.fontSize = size + "px";
-        limit = size * 2.15;
       }
     });
   }

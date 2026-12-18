@@ -3521,12 +3521,22 @@ body[data-path="/user"] .jumbotron h1::after {
   text-shadow: 0 1px 2px #000, 0 0 6px #000;
 }
 
-.nust-podium-slot.is-1 strong { top: 80%; background: none; }
-.nust-podium-slot.is-1 em { top: 90.1%; left: 41%; right: 41%; font-size: 0.95rem; background: none; }
-.nust-podium-slot.is-2 strong { top: 83.6%; background: none; }
-.nust-podium-slot.is-2 em { top: 92.6%; left: 42%; right: 40%; font-size: 0.88rem; background: none; }
-.nust-podium-slot.is-3 strong { top: 75.4%; background: none; }
-.nust-podium-slot.is-3 em { top: 86.2%; left: 46%; right: 36%; font-size: 0.78rem; background: none; }
+.nust-podium-slot.is-1 strong,
+.nust-podium-slot.is-2 strong,
+.nust-podium-slot.is-3 strong,
+.nust-podium-slot.is-1 em,
+.nust-podium-slot.is-2 em,
+.nust-podium-slot.is-3 em {
+  transform: none;
+}
+
+.nust-podium-slot.is-1 strong { top: 77.2%; height: 5.2%; left: 24%; right: 24%; }
+.nust-podium-slot.is-2 strong { top: 80.1%; height: 4.4%; left: 23%; right: 23%; }
+.nust-podium-slot.is-3 strong { top: 72.3%; height: 5.6%; left: 23%; right: 23%; }
+
+.nust-podium-slot.is-1 em { top: 87.3%; height: 4.6%; left: 39%; right: 42%; font-size: 0.9rem; }
+.nust-podium-slot.is-2 em { top: 89.2%; height: 4.6%; left: 40%; right: 41%; font-size: 0.88rem; }
+.nust-podium-slot.is-3 em { top: 83.2%; height: 4.6%; left: 40%; right: 41%; font-size: 0.82rem; }
 
 .nust-podium-slot .dp {
   position: absolute;
