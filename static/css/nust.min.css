@@ -3030,8 +3030,10 @@ body.sentinel-theme [x-data="CaptainMenu"] {
   gap: 0.35rem;
 }
 
-body.sentinel-theme [x-data="CaptainMenu"] a {
-  color: #8ec8ff !important;
+body.sentinel-theme [x-data="CaptainMenu"] .edit-captain,
+body.sentinel-theme [x-data="CaptainMenu"] .invite-members,
+body.sentinel-theme [x-data="CaptainMenu"] .disband-team {
+  display: none !important;
 }
 
 body.sentinel-theme #score-graph {
@@ -3445,4 +3447,10 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-dp .nust-search-btn {
   width: auto;
   padding: 0 1.1rem;
+}
+
+.nust-account-email {
+  color: #8ec8ff !important;
+  cursor: default;
+  pointer-events: none;
 }
