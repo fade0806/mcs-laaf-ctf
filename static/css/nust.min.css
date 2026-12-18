@@ -3495,18 +3495,19 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot .dp {
   position: absolute;
-  top: 37.3%;
+  z-index: 2;
   left: 50%;
-  width: 33%;
+  width: 26%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.nust-podium-slot.is-1 .dp,
-.nust-podium-slot.is-2 .dp,
-.nust-podium-slot.is-3 .dp { top: 37.3%; width: 33%; }
+.nust-podium-slot.is-1 .dp { top: 42.5%; width: 26%; }
+.nust-podium-slot.is-2 .dp { top: 42.5%; width: 26%; }
+.nust-podium-slot.is-3 .dp { top: 38.7%; width: 25%; }
 
 .nust-dp > img {
   display: block;
