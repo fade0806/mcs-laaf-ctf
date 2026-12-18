@@ -145,8 +145,5 @@ def load(app):
         if not path:
             abort(404)
         if path.endswith(".svg"):
-            response = send_file(path, mimetype="image/svg+xml")
-            response.headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
-            response.headers["X-Content-Type-Options"] = "nosniff"
-            return response
+            return send_file(path, mimetype="image/svg+xml")
         return send_file(path)
