@@ -2478,18 +2478,25 @@ body.sentinel-theme {
   margin-left: auto;
 }
 
-.sentinel-user {
+.sentinel-nav .sentinel-user {
   display: inline-flex;
   width: 36px;
   height: 36px;
+  flex: 0 0 36px;
   align-items: center;
   justify-content: center;
+  margin-left: 6px;
   padding: 0 !important;
+  border: 1.5px solid rgba(244, 246, 250, 0.88);
+  border-radius: 50%;
+  color: #f4f6fa;
+  line-height: 0;
+  background: transparent;
 }
 
-.sentinel-user svg {
-  width: 1.15rem;
-  height: 1.15rem;
+.sentinel-nav .sentinel-user svg {
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 @media (max-width: 900px) {
@@ -2843,4 +2850,12 @@ body.sentinel-theme select.page-select {
   background-position: right 0.75rem center !important;
   background-size: 14px 10px !important;
   padding-right: 2.2rem !important;
+}
+
+body.sentinel-theme .sentinel-nav .sentinel-user {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border: 1.5px solid rgba(244, 246, 250, 0.88) !important;
+  border-radius: 50% !important;
 }
