@@ -143,6 +143,44 @@
     });
   }
 
+  function fillDirectory() {
+    var sheet = document.querySelector(".nust-sheet[data-directory]");
+    if (!sheet) return;
+    var kind = sheet.getAttribute("data-directory");
+    fetch("/api/v1/scoreboard", { credentials: "same-origin" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (body) {
+        if (!body || !body.data) return;
+        var map = {};
+        var rows = body.data;
+        var useMembers = kind === "users" && rows.some(function (row) { return row.members && row.members.length; });
+        if (useMembers) {
+          var people = [];
+          rows.forEach(function (row) {
+            (row.members || []).forEach(function (member) {
+              people.push({ id: member.id, score: Number(member.score) || 0 });
+            });
+          });
+          people.sort(function (a, b) { return b.score - a.score || a.id - b.id; });
+          people.forEach(function (person, index) {
+            map[person.id] = { pos: index + 1, score: person.score };
+          });
+        } else {
+          rows.forEach(function (row) {
+            map[row.account_id] = { pos: row.pos, score: row.score };
+          });
+        }
+        sheet.querySelectorAll(".nust-directory[data-id]").forEach(function (row) {
+          var hit = map[row.getAttribute("data-id")];
+          var rank = row.querySelector(".nust-rank");
+          var points = row.querySelector(".nust-points");
+          if (rank) rank.textContent = hit ? hit.pos : "—";
+          if (points) points.textContent = hit ? hit.score : 0;
+        });
+      })
+      .catch(function () {});
+  }
+
   function limitStandings() {
     var select = document.getElementById("nust-limit");
     if (!select) return;
@@ -196,6 +234,7 @@
     var limit = document.getElementById("nust-limit");
     if (limit) limit.addEventListener("change", limitStandings);
     loadTeamMeta();
+    fillDirectory();
     var main = document.querySelector("main");
     if (!main) return;
     new MutationObserver(function () {

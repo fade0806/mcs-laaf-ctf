@@ -2494,9 +2494,31 @@ body.sentinel-theme {
   background: transparent;
 }
 
+.nust-account {
+  position: relative;
+  margin-left: 6px;
+}
+
+.nust-account > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.nust-account > summary::-webkit-details-marker {
+  display: none;
+}
+
 .sentinel-nav .sentinel-user svg {
   width: 1.05rem;
   height: 1.05rem;
+}
+
+.nust-account .sentinel-pop {
+  display: none;
+}
+
+.nust-account[open] .sentinel-pop {
+  display: block;
 }
 
 @media (max-width: 900px) {
@@ -3564,7 +3586,7 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-directory-head.nust-standings-head,
 .nust-directory.nust-standing {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-columns: 5rem minmax(0, 1fr) 6.5rem !important;
   column-gap: 1.5rem !important;
   align-items: center !important;
   padding-right: 1.35rem !important;
@@ -3597,8 +3619,8 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-directory-head span:nth-child(2),
 .nust-directory > span:nth-child(2) {
-  text-align: center !important;
-  justify-self: center;
+  text-align: left !important;
+  justify-self: start;
 }
 
 .nust-directory-head span:nth-child(3),

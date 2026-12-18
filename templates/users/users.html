@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="nust-sheet">
+  <section class="nust-sheet" data-directory="users">
     <header class="nust-sheet-head">
       <p>Directory</p>
       <h1>{% trans %}Users{% endtrans %}</h1>
@@ -16,16 +16,16 @@
     {% endwith %}
 
     <div class="nust-standings-head nust-directory-head">
+      <span>{% trans %}Rank{% endtrans %}</span>
       <span>{% trans %}User{% endtrans %}</span>
-      <span>{% trans %}Affiliation{% endtrans %}</span>
-      <span>{% trans %}Country{% endtrans %}</span>
+      <span>{% trans %}Score{% endtrans %}</span>
     </div>
 
     {% for user in users.items %}
-      <article class="nust-standing nust-directory">
-        <b>{{ user.name }}</b>
-        <span>{{ user.affiliation or "—" }}</span>
-        <span>{% if user.country %}{{ lookup_country_code(user.country) }}{% else %}—{% endif %}</span>
+      <article class="nust-standing nust-directory" data-id="{{ user.id }}">
+        <b class="nust-rank">—</b>
+        <span>{{ user.name }}</span>
+        <span class="nust-points">0</span>
       </article>
     {% else %}
       <p class="nust-empty">No users to show</p>
