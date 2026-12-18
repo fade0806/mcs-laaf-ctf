@@ -3430,7 +3430,6 @@ body[data-path="/user"] .jumbotron h1::after {
   width: auto;
   min-width: 0;
   margin: 0;
-  overflow: hidden;
   background: #07090f;
   border: 1px solid rgba(242, 45, 61, 0.45);
   border-radius: 18px;
@@ -3480,26 +3479,24 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot strong {
-  left: 21%;
-  right: 21%;
-  height: 5.4%;
-  font-size: clamp(0.72rem, 1.15vw, 0.98rem);
+  left: 26%;
+  right: 26%;
+  font-size: clamp(0.68rem, 1.05vw, 0.92rem);
   text-transform: uppercase;
 }
 
 .nust-podium-slot em {
-  left: 31%;
-  right: 17%;
-  height: 5%;
-  font-size: clamp(0.68rem, 1.05vw, 0.92rem);
+  left: 38%;
+  right: 18%;
+  font-size: clamp(0.66rem, 1vw, 0.88rem);
 }
 
-.nust-podium-slot.is-1 strong { top: 70.1%; background: #120d07; }
-.nust-podium-slot.is-1 em { top: 88.4%; background: #120d07; }
-.nust-podium-slot.is-2 strong { top: 69.2%; background: #071018; }
-.nust-podium-slot.is-2 em { top: 88.8%; background: #071018; }
-.nust-podium-slot.is-3 strong { top: 66.4%; background: #16070b; }
-.nust-podium-slot.is-3 em { top: 81.8%; background: #16070b; }
+.nust-podium-slot.is-1 strong { top: 77.2%; height: 5.6%; background: #100c08; }
+.nust-podium-slot.is-1 em { top: 87.3%; height: 4.8%; background: #100c08; }
+.nust-podium-slot.is-2 strong { top: 80.2%; height: 5%; background: #070d16; }
+.nust-podium-slot.is-2 em { top: 89.3%; height: 4.8%; background: #070d16; }
+.nust-podium-slot.is-3 strong { top: 72.3%; height: 6.4%; background: #14060a; }
+.nust-podium-slot.is-3 em { top: 83.2%; height: 4.8%; background: #14060a; }
 
 .nust-podium-slot .dp {
   position: absolute;
@@ -3513,9 +3510,9 @@ body[data-path="/user"] .jumbotron h1::after {
   pointer-events: none;
 }
 
-.nust-podium-slot.is-1 .dp { top: 40.2%; width: 34%; }
-.nust-podium-slot.is-2 .dp { top: 40.2%; width: 34%; }
-.nust-podium-slot.is-3 .dp { top: 36.2%; width: 33%; }
+.nust-podium-slot.is-1 .dp { top: 41.8%; width: 30%; }
+.nust-podium-slot.is-2 .dp { top: 41.1%; width: 30%; }
+.nust-podium-slot.is-3 .dp { top: 37.7%; width: 28%; }
 
 .nust-dp > img {
   display: block;
