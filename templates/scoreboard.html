@@ -48,6 +48,8 @@
       <div class="nust-standings-head" x-show="standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).length > 3">
         <span>{% trans %}Place{% endtrans %}</span>
         <span>{{ get_mode_as_word(capitalize=True) }}</span>
+        <span>Affiliation</span>
+        <span>Country</span>
         <span>{% trans %}Score{% endtrans %}</span>
       </div>
 
@@ -60,6 +62,8 @@
               <i x-text="standing.bracket_name"></i>
             </template>
           </span>
+          <span class="nust-col-aff" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].affiliation) || '—'"></span>
+          <span class="nust-col-country" x-text="($store.nust.teams[standing.account_id] && $store.nust.teams[standing.account_id].country) || '—'"></span>
           <strong x-text="standing.score"></strong>
         </article>
       </template>

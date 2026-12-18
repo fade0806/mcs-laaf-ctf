@@ -3660,3 +3660,33 @@ body.sentinel-theme label[for="language"],
 body.sentinel-theme #language {
   display: none !important;
 }
+
+#scoreboard .nust-standings-head,
+#scoreboard .nust-standing {
+  grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr) 88px !important;
+  column-gap: 1rem !important;
+}
+
+#scoreboard .nust-col-aff,
+#scoreboard .nust-standings-head span:nth-child(3) {
+  text-align: center !important;
+}
+
+#scoreboard .nust-col-country,
+#scoreboard .nust-standings-head span:nth-child(4) {
+  text-align: right !important;
+}
+
+#scoreboard .nust-standings-head span:last-child,
+#scoreboard .nust-standing > strong {
+  text-align: right !important;
+}
+
+@media (max-width: 720px) {
+  #scoreboard .nust-standings-head,
+  #scoreboard .nust-standing {
+    grid-template-columns: 32px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr) 52px !important;
+    column-gap: 0.4rem !important;
+    font-size: 0.78rem;
+  }
+}

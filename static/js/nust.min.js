@@ -129,10 +129,48 @@
     });
   }
 
+  function publishTeams(teams) {
+    window.__nustTeams = teams;
+    if (window.Alpine && Alpine.store("nust")) Alpine.store("nust").teams = teams;
+  }
+
+  function loadTeamMeta() {
+    if (!document.getElementById("scoreboard")) return;
+    var teams = {};
+    var regions = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+    function take(page) {
+      fetch("/api/v1/teams?page=" + page, { credentials: "same-origin" })
+        .then(function (response) { return response.json(); })
+        .then(function (body) {
+          (body.data || []).forEach(function (team) {
+            var country = team.country || "";
+            var label = country;
+            if (country && regions) {
+              try { label = regions.of(country) || country; } catch (error) { label = country; }
+            }
+            teams[team.id] = {
+              affiliation: team.affiliation || "—",
+              country: label || "—"
+            };
+          });
+          var next = body.meta && body.meta.pagination && body.meta.pagination.next;
+          if (next) take(page + 1);
+          else publishTeams(teams);
+        })
+        .catch(function () {});
+    }
+    take(1);
+  }
+
+  document.addEventListener("alpine:init", function () {
+    Alpine.store("nust", { teams: window.__nustTeams || {} });
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
     drawLocal();
     var limit = document.getElementById("nust-limit");
     if (limit) limit.addEventListener("change", limitStandings);
+    loadTeamMeta();
     var main = document.querySelector("main");
     if (!main) return;
     new MutationObserver(function () {
