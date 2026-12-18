@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   {{ meta | safe }}
 
@@ -38,21 +41,19 @@
 
   {{ Configs.theme_header }}
 </head>
-<body>
+<body class="sentinel-theme">
 {% include "components/navbar.html" %}
 
-<main role="main">
+<main class="nx-main" role="main">
   {% block content %}
   {% endblock %}
 </main>
 
 {% include "components/snackbar.html" %}
 
-<footer class="footer nust-footer">
-  <div class="container text-center">
-    <p>Powered by SentinalsPrime</p>
-    <p>NUST MCS Information Security © 2027</p>
-  </div>
+<footer class="sentinel-footer">
+  <p class="sentinel-footer-powered">Powered by SentinalsPrime</p>
+  <p class="sentinel-footer-legal">NUST MCS Information Security © 2027</p>
 </footer>
 
 {% include "components/notifications.html" %}

@@ -1,88 +1,61 @@
-<nav class="navbar navbar-expand-md navbar-dark fixed-top nust-nav">
-  <div class="container nust-nav-frame">
-    <a href="{{ url_for('views.static_html', route='/') }}" class="navbar-brand nust-brand">
-      <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" alt="SentinalsPrime">
-      <span>
-        <strong>NUST MCS <em>CTF</em></strong>
-        <small>Hosted by SentinalsPrime</small>
-      </span>
-    </a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#base-navbars" aria-controls="base-navbars" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="base-navbars">
-      <ul class="navbar-nav me-auto">
+{% set path = request.path %}
+<header class="sentinel-nav">
+  <div class="sentinel-nav-frame">
+    <div class="sentinel-nav-inner">
+      <a href="{{ url_for('views.static_html', route='/') }}" class="sentinel-brand">
+        <img class="sentinel-brand-mark sentinel-brand-mark-sp" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/sentinalsprime-logo.png') }}" alt="SentinalsPrime">
+        <span class="sentinel-brand-copy">
+          <strong>NUST MCS <em>CTF</em></strong>
+          <small>Hosted by SentinalsPrime</small>
+        </span>
+      </a>
+      <nav class="sentinel-nav-links" aria-label="Primary">
         {% for page in Plugins.user_menu_pages %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
-          </li>
+          <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
         {% endfor %}
-
         {% if Configs.account_visibility != 'admins' %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
-          </li>
+          <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
           {% if Configs.user_mode == 'teams' %}
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
-            </li>
+            <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
           {% endif %}
         {% endif %}
-
         {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
-          </li>
+          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
         {% endif %}
-
-        <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
-        </li>
-      </ul>
-
-      <ul class="navbar-nav ms-md-auto">
+        <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+      </nav>
+      <div class="sentinel-nav-auth">
         {% if authed() %}
           {% if is_admin() %}
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin Panel{% endtrans %}</a>
-            </li>
+            <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin Panel{% endtrans %}</a>
           {% endif %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('views.notifications') }}">
-              {% trans %}Notifications{% endtrans %}
-              <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger"></span>
-            </a>
-          </li>
-          {% if Configs.user_mode == "teams" %}
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
-            </li>
+          <a class="nav-link {{ 'is-on' if path.startswith('/notifications') else '' }}" href="{{ url_for('views.notifications') }}">
+            {% trans %}Notifications{% endtrans %}
+            <span x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" class="badge rounded-pill bg-danger"></span>
+          </a>
+          {% if Configs.user_mode == 'teams' %}
+            <a class="nav-link {{ 'is-on' if path == '/team' else '' }}" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
           {% endif %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
-          </li>
-          <li class="nav-item dropdown">
-            <button class="nav-link" type="button" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
-              <i class="fas fa-user-circle"></i>
+          <a class="nav-link {{ 'is-on' if path == '/user' else '' }}" href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
+          <div class="relative">
+            <button type="button" class="nav-link sentinel-user" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+                <path d="M5.2 19.2c1.3-3 3.7-4.4 6.8-4.4s5.5 1.4 6.8 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-end sentinel-pop">
               <li><a class="dropdown-item" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a></li>
             </ul>
-          </li>
+          </div>
         {% else %}
           {% if registration_visible() %}
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
-            </li>
+            <a class="nav-link is-register" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
           {% endif %}
-          <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('auth.login') }}">{% trans %}Login{% endtrans %}</a>
-          </li>
+          <a class="nav-link {{ 'is-on' if path.startswith('/login') else '' }}" href="{{ url_for('auth.login') }}">{% trans %}Login{% endtrans %}</a>
         {% endif %}
-      </ul>
+      </div>
     </div>
   </div>
-</nav>
+</header>
