@@ -3020,9 +3020,18 @@ body.sentinel-theme .spinner {
 body.sentinel-theme [x-data="UserGraphs"] .progress,
 body.sentinel-theme [x-data="TeamGraphs"] .progress,
 body.sentinel-theme [x-data="UserGraphs"] .ps-2,
-body.sentinel-theme [x-data="TeamGraphs"] .ps-2,
-body.sentinel-theme [x-data="CaptainMenu"] {
+body.sentinel-theme [x-data="TeamGraphs"] .ps-2 {
   display: none !important;
+}
+
+body.sentinel-theme [x-data="CaptainMenu"] {
+  display: flex !important;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+body.sentinel-theme [x-data="CaptainMenu"] a {
+  color: #8ec8ff !important;
 }
 
 body.sentinel-theme #score-graph {
