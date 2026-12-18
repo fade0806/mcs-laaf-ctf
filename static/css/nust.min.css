@@ -3724,3 +3724,19 @@ body.sentinel-theme #language {
     font-size: 0.78rem;
   }
 }
+
+.nust-note.is-unread {
+  border-color: rgba(242, 45, 61, 0.7);
+}
+
+.nust-note.is-unread h2::after {
+  content: "Unread";
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #f22d3d;
+  color: #fff;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
