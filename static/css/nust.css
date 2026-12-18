@@ -3740,6 +3740,12 @@ body.sentinel-theme #language {
   justify-self: stretch;
 }
 
+#scoreboard .nust-standings-head > span:first-child,
+#scoreboard .nust-standing > b {
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+}
+
 #scoreboard .nust-col-aff,
 #scoreboard .nust-col-country,
 #scoreboard .nust-standings-head > span:nth-child(3),
