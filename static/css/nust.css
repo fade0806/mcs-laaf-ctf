@@ -3345,3 +3345,70 @@ body.sentinel-theme h3 .badge.bg-primary {
   color: #7d8694;
   text-decoration: line-through;
 }
+
+body[data-path="/user"] .jumbotron,
+body[data-path="/user"] .jumbotron .container,
+body[data-path="/user"] .jumbotron h1,
+body[data-path="/user"] .jumbotron h2 {
+  text-align: center !important;
+}
+
+body[data-path="/user"] .jumbotron h1 {
+  display: block !important;
+  width: 100% !important;
+}
+
+body[data-path="/user"] .jumbotron h1::after {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.nust-podium {
+  position: relative;
+  width: min(1100px, 100%);
+  margin: 0 auto 1.2rem;
+}
+
+.nust-podium img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nust-podium-slots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.nust-podium-slot {
+  position: relative;
+}
+
+.nust-podium-slot strong,
+.nust-podium-slot em {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  text-align: center;
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 6px #000;
+}
+
+.nust-podium-slot strong {
+  top: 77.2%;
+  font-size: clamp(0.72rem, 1.45vw, 1.15rem);
+  text-transform: uppercase;
+}
+
+.nust-podium-slot em {
+  top: 86.4%;
+  right: 24%;
+  left: 30%;
+  font-size: clamp(0.68rem, 1.2vw, 1rem);
+}

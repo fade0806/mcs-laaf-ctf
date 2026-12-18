@@ -22,6 +22,17 @@
     <div id="nust-team-picks" class="nust-picks"></div>
 
     <div id="scoreboard" class="nust-standings" x-data="ScoreboardList">
+      <div class="nust-podium" x-show="standings.length" x-cloak>
+        <img src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/podium.png') }}" alt="">
+        <div class="nust-podium-slots">
+          <template x-for="standing in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(0, 3)" :key="standing.id">
+            <div class="nust-podium-slot">
+              <strong x-text="standing.name"></strong>
+              <em x-text="standing.score"></em>
+            </div>
+          </template>
+        </div>
+      </div>
       <template x-if="brackets.length && standings.length">
         <div class="nust-brackets">
           <button :class="{'is-on': !activeBracket}" @click="activeBracket=null">{% trans %}All{% endtrans %}</button>

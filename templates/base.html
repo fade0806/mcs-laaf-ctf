@@ -41,7 +41,7 @@
 
   {{ Configs.theme_header }}
 </head>
-<body class="sentinel-theme">
+<body class="sentinel-theme" data-path="{{ request.path }}">
 {% include "components/navbar.html" %}
 
 <main class="nx-main" role="main">
