@@ -59,16 +59,37 @@
       </form>
     </section>
     <script>
+      function shrinkLogo(file) {
+        return createImageBitmap(file).then(function (image) {
+          var max = 512;
+          var scale = Math.min(1, max / Math.max(image.width, image.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+          return new Promise(function (resolve) {
+            canvas.toBlob(function (blob) { resolve(blob); }, "image/jpeg", 0.86);
+          });
+        });
+      }
       document.getElementById("nust-dp-form").addEventListener("submit", async function (event) {
         event.preventDefault();
         var note = event.target.querySelector(".nust-dp-note");
+        var file = event.target.dp.files[0];
+        var blob = await shrinkLogo(file);
+        if (!blob || blob.size > 200 * 1024) {
+          note.textContent = "Use a normal photo. The logo is saved at 512 pixels.";
+          return;
+        }
+        var body = new FormData();
+        body.append("dp", blob, "logo.jpg");
         var response = await fetch("/teams/me/dp", {
           method: "POST",
           credentials: "same-origin",
           headers: { "CSRF-Token": window.init.csrfNonce },
-          body: new FormData(event.target),
+          body: body,
         });
-        note.textContent = response.ok ? "Logo saved." : "Use a PNG, JPG, or WebP under 2 MB.";
+        note.textContent = response.ok ? "Logo saved." : "Use a PNG or JPG under 2 MB.";
         if (response.ok) setTimeout(function () { location.reload(); }, 400);
       });
     </script>

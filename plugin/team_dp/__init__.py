@@ -10,7 +10,7 @@ ALLOWED = {
     "image/jpeg": "jpg",
     "image/webp": "webp",
 }
-MAX_BYTES = 2 * 1024 * 1024
+MAX_BYTES = 200 * 1024
 
 
 def _folder():

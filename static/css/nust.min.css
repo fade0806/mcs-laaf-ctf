@@ -3488,9 +3488,9 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot .dp {
   position: absolute;
-  top: 39%;
+  top: 37.3%;
   left: 50%;
-  width: 28%;
+  width: 33%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
@@ -3499,7 +3499,7 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot.is-1 .dp,
 .nust-podium-slot.is-2 .dp,
-.nust-podium-slot.is-3 .dp { top: 39%; width: 28%; }
+.nust-podium-slot.is-3 .dp { top: 37.3%; width: 33%; }
 
 .nust-dp > img {
   display: block;
