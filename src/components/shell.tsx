@@ -92,10 +92,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 </>
               ) : (
                 <>
-                  <Link to="/register" className="nav-link is-register">
+                  <Link to="/register" className="nav-link">
                     Register
                   </Link>
-                  <Link to="/login" className="nav-link">
+                  <Link to="/login" className="nav-link is-login">
                     Login
                   </Link>
                 </>

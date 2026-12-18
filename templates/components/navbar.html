@@ -51,9 +51,9 @@
           </div>
         {% else %}
           {% if registration_visible() %}
-            <a class="nav-link is-register" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
+            <a class="nav-link" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
           {% endif %}
-          <a class="nav-link {{ 'is-on' if path.startswith('/login') else '' }}" href="{{ url_for('auth.login') }}">{% trans %}Login{% endtrans %}</a>
+          <a class="nav-link is-login {{ 'is-on' if path.startswith('/login') else '' }}" href="{{ url_for('auth.login') }}">{% trans %}Login{% endtrans %}</a>
         {% endif %}
       </div>
     </div>

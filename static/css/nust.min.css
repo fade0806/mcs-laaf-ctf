@@ -1441,7 +1441,7 @@ body.sentinel-theme::after {
   color: #fff !important;
 }
 
-.sentinel-nav .nav-link.is-register {
+.sentinel-nav .nav-link.is-login {
   color: var(--sp-red-hot) !important;
 }
 
