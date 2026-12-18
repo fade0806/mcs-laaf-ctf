@@ -3425,8 +3425,9 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot {
   position: relative;
-  flex: 0 1 29%;
-  width: 29%;
+  flex: 29 1 0;
+  width: auto;
+  min-width: 0;
   margin: 0;
 }
 
@@ -3437,18 +3438,13 @@ body[data-path="/user"] .jumbotron h1::after {
   margin-top: 0;
 }
 
-.nust-podium-slot.is-1 {
-  flex-basis: 32%;
-  width: 32%;
-}
+.nust-podium-slot.is-2 { order: 1; flex: 32 1 0; }
+.nust-podium-slot.is-1 { order: 2; flex: 35.31 1 0; }
+.nust-podium-slot.is-3 { order: 3; flex: 29 1 0; }
 
 @media (max-width: 800px) {
   .nust-podium { width: 100%; }
   .nust-podium-slots { gap: 0.45rem; }
-  .nust-podium-slot,
-  .nust-podium-slot.is-2,
-  .nust-podium-slot.is-3 { width: 30%; flex-basis: 30%; }
-  .nust-podium-slot.is-1 { width: 33%; flex-basis: 33%; }
 }
 
 .nust-podium-slot .card {
