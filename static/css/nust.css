@@ -3266,3 +3266,73 @@ body.sentinel-theme h3 .badge.bg-primary {
 #score-graph {
   display: none !important;
 }
+
+.nust-search {
+  grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) 148px;
+  align-items: center;
+}
+
+.nust-search-btn {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  background: linear-gradient(112deg, #a91427, #ed293b 58%, #ff4652);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  cursor: pointer;
+}
+
+.nust-standings-head,
+.nust-standing {
+  grid-template-columns: 72px minmax(0, 1fr) 110px;
+  column-gap: 1.25rem;
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.nust-directory-head,
+.nust-directory {
+  grid-template-columns: minmax(180px, 1.5fr) minmax(160px, 1fr) minmax(140px, 0.8fr);
+}
+
+.nust-standings-head span:last-child,
+.nust-standing > strong {
+  text-align: right;
+}
+
+.nust-directory-head span,
+.nust-directory > b,
+.nust-directory > span {
+  text-align: left;
+}
+
+.nust-standing {
+  border-left-width: 0;
+}
+
+.nust-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+}
+
+.nust-pick {
+  min-height: 34px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(142, 200, 255, 0.55);
+  background: rgba(16, 28, 44, 0.9);
+  color: #e7edf6;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nust-pick[aria-pressed="false"] {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #7d8694;
+  text-decoration: line-through;
+}

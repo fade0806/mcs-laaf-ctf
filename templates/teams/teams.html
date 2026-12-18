@@ -8,10 +8,10 @@
     </header>
 
     {% with form = Forms.teams.PublicTeamSearchForm(field=field, q=q) %}
-      <form method="GET" class="nust-search">
+      <form method="GET" class="nust-search" novalidate>
         {{ form.field(class="form-select") }}
         {{ form.q(class="form-control", placeholder="Search for matching teams") }}
-        <button type="submit" class="nust-action nust-action-secondary" aria-label="Search">Search</button>
+        <button type="submit" class="nust-search-btn">Search</button>
       </form>
     {% endwith %}
 

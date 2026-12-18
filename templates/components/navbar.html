@@ -36,7 +36,6 @@
           {% if Configs.user_mode == 'teams' %}
             <a class="nav-link {{ 'is-on' if path == '/team' else '' }}" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
           {% endif %}
-          <a class="nav-link {{ 'is-on' if path == '/user' else '' }}" href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a>
           <div class="relative">
             <button type="button" class="nav-link sentinel-user" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -45,6 +44,7 @@
               </svg>
             </button>
             <ul class="dropdown-menu dropdown-menu-end sentinel-pop">
+              <li><a class="dropdown-item" href="{{ url_for('users.private') }}">{% trans %}Profile{% endtrans %}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a></li>
               <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a></li>
             </ul>
