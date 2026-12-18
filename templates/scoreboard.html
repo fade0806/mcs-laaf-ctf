@@ -27,9 +27,9 @@
           <template x-for="(standing, index) in standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).slice(0, 3)" :key="standing.account_id">
             <div class="nust-podium-slot" :class="'is-' + (index + 1)">
               <img class="dp" :src="'/teams/' + standing.account_id + '/dp'" alt="" @error="$el.remove()">
-              <img class="card" x-show="index === 0" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-1.webp') }}" alt="">
-              <img class="card" x-show="index === 1" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-2.webp') }}" alt="">
-              <img class="card" x-show="index === 2" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-3.webp') }}" alt="">
+              <img class="badge" x-show="index === 0" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-1.webp') }}" alt="">
+              <img class="badge" x-show="index === 1" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-2.webp') }}" alt="">
+              <img class="badge" x-show="index === 2" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-3.webp') }}" alt="">
               <strong x-text="standing.name"></strong>
               <em><span x-text="standing.score"></span> PTS</em>
             </div>
