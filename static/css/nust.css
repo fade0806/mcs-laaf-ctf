@@ -2567,3 +2567,27 @@ body.sentinel-theme .form-select {
   border: 0;
   cursor: pointer;
 }
+
+/* Core theme reboot adds paragraph margins and lets the footer drop off the first screen. */
+body.sentinel-theme main.nx-main {
+  display: flex;
+  flex-direction: column;
+}
+
+body.sentinel-theme .nust-hero {
+  flex: 1 1 auto;
+}
+
+body.sentinel-theme .nust-hero h1,
+body.sentinel-theme .nust-hero p {
+  margin-bottom: 0;
+}
+
+body.sentinel-theme .nust-partner-seal img,
+body.sentinel-theme .sentinel-brand-mark {
+  max-width: none;
+}
+
+body.sentinel-theme .sentinel-footer {
+  margin-top: 0;
+}
