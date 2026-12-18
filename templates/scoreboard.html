@@ -31,7 +31,7 @@
               <img class="card" x-show="index === 2" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-3.webp') }}" alt="">
               <img class="dp" :src="'/teams/' + standing.account_id + '/dp'" alt="" @error="$el.remove()">
               <strong x-text="standing.name"></strong>
-              <em x-text="standing.score"></em>
+              <em><span x-text="standing.score"></span> PTS</em>
             </div>
           </template>
         </div>

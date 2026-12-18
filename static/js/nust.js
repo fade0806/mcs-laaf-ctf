@@ -118,6 +118,17 @@
       .catch(function () {});
   }
 
+  function fitPodiumNames() {
+    document.querySelectorAll("#scoreboard .nust-podium-slot strong").forEach(function (node) {
+      var size = 16;
+      node.style.fontSize = size + "px";
+      while (node.scrollWidth > node.clientWidth && size > 9) {
+        size -= 1;
+        node.style.fontSize = size + "px";
+      }
+    });
+  }
+
   function limitStandings() {
     var select = document.getElementById("nust-limit");
     if (!select) return;
@@ -176,6 +187,7 @@
     new MutationObserver(function () {
       drawLocal();
       limitStandings();
+      fitPodiumNames();
     }).observe(main, { childList: true, subtree: true });
     limitStandings();
   });
