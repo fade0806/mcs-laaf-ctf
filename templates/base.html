@@ -47,6 +47,32 @@
 <main class="nx-main" role="main">
   {% block content %}
   {% endblock %}
+  {% if request.path == '/team' and Team.id and User.id == Team.captain_id %}
+    <section class="nust-sheet nust-dp">
+      <h2>Team logo</h2>
+      <p>Only the captain can change the picture in the scoreboard circle.</p>
+      <img src="/teams/{{ Team.id }}/dp" alt="" onerror="this.style.display='none'">
+      <form id="nust-dp-form">
+        <input type="file" name="dp" accept="image/png,image/jpeg,image/webp" required>
+        <button class="nust-search-btn" type="submit">Save logo</button>
+        <p class="nust-dp-note" role="status"></p>
+      </form>
+    </section>
+    <script>
+      document.getElementById("nust-dp-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var note = event.target.querySelector(".nust-dp-note");
+        var response = await fetch("/teams/me/dp", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "CSRF-Token": window.init.csrfNonce },
+          body: new FormData(event.target),
+        });
+        note.textContent = response.ok ? "Logo saved." : "Use a PNG, JPG, or WebP under 2 MB.";
+        if (response.ok) setTimeout(function () { location.reload(); }, 400);
+      });
+    </script>
+  {% endif %}
 </main>
 
 {% include "components/snackbar.html" %}
