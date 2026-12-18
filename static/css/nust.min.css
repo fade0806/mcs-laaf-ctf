@@ -2859,3 +2859,134 @@ body.sentinel-theme .sentinel-nav .sentinel-user {
   border: 1.5px solid rgba(244, 246, 250, 0.88) !important;
   border-radius: 50% !important;
 }
+
+/* Replace the stock page chrome: no banner, no striped grid, no default cards. */
+body.sentinel-theme .jumbotron {
+  max-width: 1180px;
+  margin: 0 auto !important;
+  padding: 1.5rem 1.25rem 0.25rem !important;
+  text-align: left !important;
+}
+
+body.sentinel-theme .jumbotron .container {
+  padding: 0;
+}
+
+body.sentinel-theme .jumbotron h1 {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem) !important;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+body.sentinel-theme .jumbotron h1::after {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.7rem;
+  content: "";
+  background: #f22d3d;
+}
+
+body.sentinel-theme main .container {
+  max-width: 1180px;
+}
+
+body.sentinel-theme hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.sentinel-theme form.row.justify-content-around {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(242, 45, 61, 0.35);
+  border-radius: 18px;
+  background: rgba(16, 19, 26, 0.9);
+}
+
+body.sentinel-theme .table {
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+}
+
+body.sentinel-theme .table-striped > tbody > tr:nth-of-type(odd) > *,
+body.sentinel-theme .table-striped > tbody > tr:nth-of-type(even) > * {
+  background: #10131a !important;
+  box-shadow: none !important;
+}
+
+body.sentinel-theme .table thead th {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.sentinel-theme .table tbody td,
+body.sentinel-theme .table tbody th {
+  border: 0 !important;
+  padding-top: 0.95rem !important;
+  padding-bottom: 0.95rem !important;
+}
+
+body.sentinel-theme .table tbody td:first-child,
+body.sentinel-theme .table tbody th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+body.sentinel-theme .table tbody td:last-child,
+body.sentinel-theme .table tbody th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+body.sentinel-theme .category-header h3 {
+  color: #f22d3d !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body.sentinel-theme button.challenge-button {
+  min-height: 124px;
+  border-radius: 0 !important;
+  background: #10131a !important;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+body.sentinel-theme button.challenge-button p {
+  margin: 0 0 0.35rem;
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.sentinel-theme button.challenge-button span {
+  color: #8ec8ff !important;
+  font-weight: 700;
+}
+
+body.sentinel-theme .challenge-solved {
+  box-shadow: inset 0 0 0 1px rgba(20, 210, 160, 0.7) !important;
+}
+
+body.sentinel-theme .modal-content {
+  border-radius: 22px !important;
+  background: #10131a !important;
+}
+
+body.sentinel-theme .nav-pills {
+  gap: 0.45rem;
+}
+
+body.sentinel-theme .nav-pills .nav-link {
+  border: 1px solid rgba(242, 45, 61, 0.35);
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+body.sentinel-theme #scoreboard > .col-md-12 h3 {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
