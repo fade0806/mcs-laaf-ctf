@@ -118,14 +118,25 @@
       .catch(function () {});
   }
 
+  function limitStandings() {
+    var select = document.getElementById("nust-limit");
+    if (!select) return;
+    var count = Number(select.value);
+    document.querySelectorAll("#scoreboard .nust-standing").forEach(function (row, index) {
+      row.hidden = count > 0 && index >= count;
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     drawLocal();
-    drawBoard();
+    var limit = document.getElementById("nust-limit");
+    if (limit) limit.addEventListener("change", limitStandings);
     var main = document.querySelector("main");
     if (!main) return;
     new MutationObserver(function () {
       drawLocal();
-      drawBoard();
+      limitStandings();
     }).observe(main, { childList: true, subtree: true });
+    limitStandings();
   });
 })();

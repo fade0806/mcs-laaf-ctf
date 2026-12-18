@@ -2955,7 +2955,7 @@ body.sentinel-theme button.challenge-button {
   background: linear-gradient(105deg, #18283d 0%, #101820 48%, #0b1016 100%) !important;
   border: 1px solid rgba(120, 164, 204, 0.72) !important;
   box-shadow: none !important;
-  clip-path: none !important;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px) !important;
   text-align: center;
 }
 
@@ -3216,4 +3216,53 @@ body.sentinel-theme #scoreboard > .col-md-12 h3 {
   .nust-directory {
     grid-template-columns: 1fr;
   }
+}
+
+/* The color line belongs to the footer, not the hero. */
+.nust-hero-edge {
+  display: none !important;
+}
+
+body.sentinel-theme .sentinel-footer {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  background:
+    linear-gradient(90deg, rgba(242, 45, 61, 0.15), #f22d3d 18%, #8ec8ff 82%, rgba(142, 200, 255, 0.15)) top / 100% 2px no-repeat,
+    #040509 !important;
+}
+
+body.sentinel-theme .badge.bg-secondary,
+body.sentinel-theme .badge.text-bg-secondary,
+body.sentinel-theme .badge.text-bg-light,
+body.sentinel-theme h2 .badge,
+body.sentinel-theme h3 .badge.bg-primary {
+  background: rgba(242, 45, 61, 0.18) !important;
+  color: #fff !important;
+  border: 1px solid rgba(242, 45, 61, 0.7);
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nust-limit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin: 0 0 0.9rem;
+  color: #e7edf6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nust-limit .form-select {
+  width: auto;
+  min-width: 92px;
+}
+
+#score-graph {
+  display: none !important;
 }

@@ -9,7 +9,16 @@
 
     {% include "components/errors.html" %}
 
-    <div id="score-graph" class="nust-graph-host align-items-center" :class="{'d-flex': show, 'd-none': !show}" x-data="ScoreboardDetail" x-ref="scoregraph" @bracket-change.window="activeBracket=$event.detail; update();"></div>
+    <div class="nust-limit">
+      <label for="nust-limit">Teams shown</label>
+      <select id="nust-limit" class="form-select">
+        <option value="10">10</option>
+        <option value="15" selected>15</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="0">All</option>
+      </select>
+    </div>
 
     <div id="scoreboard" class="nust-standings" x-data="ScoreboardList">
       <template x-if="brackets.length && standings.length">
