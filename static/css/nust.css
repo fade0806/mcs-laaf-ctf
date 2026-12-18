@@ -3486,6 +3486,12 @@ body[data-path="/user"] .jumbotron h1::after {
   overflow: visible !important;
 }
 
+.nust-badge {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
 .nust-podium-slot strong,
 .nust-podium-slot em {
   position: absolute;
@@ -3498,45 +3504,32 @@ body[data-path="/user"] .jumbotron h1::after {
   color: #fff;
   font-style: normal;
   font-weight: 800;
-  letter-spacing: 0.04em;
   line-height: 1;
   text-align: center;
   text-shadow: 0 1px 2px #000, 0 0 6px #000;
   white-space: nowrap;
-  transform: translateY(-50%);
+  transform: none;
   z-index: 3;
 }
 
 .nust-podium-slot strong {
-  left: 22%;
-  right: 22%;
-  font-size: clamp(0.68rem, 1.05vw, 0.92rem);
+  font-size: 4.5cqi;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px #000, 0 0 6px #000;
 }
 
 .nust-podium-slot em {
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+  font-size: 3.5cqi;
+  letter-spacing: 0;
 }
 
-.nust-podium-slot.is-1 strong,
-.nust-podium-slot.is-2 strong,
-.nust-podium-slot.is-3 strong,
-.nust-podium-slot.is-1 em,
-.nust-podium-slot.is-2 em,
-.nust-podium-slot.is-3 em {
-  transform: none;
-}
+.nust-podium-slot.is-1 strong { top: 76.94%; height: 5.05%; left: 22%; right: 22%; }
+.nust-podium-slot.is-2 strong { top: 79.95%; height: 4.15%; left: 22.4%; right: 21.6%; }
+.nust-podium-slot.is-3 strong { top: 72.10%; height: 5.70%; left: 22%; right: 22%; }
 
-.nust-podium-slot.is-1 strong { top: 77.2%; height: 5.2%; left: 24%; right: 24%; }
-.nust-podium-slot.is-2 strong { top: 80.1%; height: 4.4%; left: 23%; right: 23%; }
-.nust-podium-slot.is-3 strong { top: 72.3%; height: 5.6%; left: 23%; right: 23%; }
-
-.nust-podium-slot.is-1 em { top: 87.3%; height: 4.6%; left: 39%; right: 42%; font-size: 0.9rem; }
-.nust-podium-slot.is-2 em { top: 89.2%; height: 4.6%; left: 40%; right: 41%; font-size: 0.88rem; }
-.nust-podium-slot.is-3 em { top: 83.2%; height: 4.6%; left: 40%; right: 41%; font-size: 0.82rem; }
+.nust-podium-slot.is-1 em { top: 87.67%; height: 3.20%; left: 40.5%; right: 43.5%; }
+.nust-podium-slot.is-2 em { top: 90.14%; height: 3.20%; left: 40.9%; right: 43.1%; }
+.nust-podium-slot.is-3 em { top: 84.20%; height: 3.10%; left: 40.8%; right: 43.2%; }
 
 .nust-podium-slot .dp {
   position: absolute;

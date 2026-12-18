@@ -119,18 +119,18 @@
   }
 
   function fitPodiumNames() {
-    document.querySelectorAll("#scoreboard .nust-podium-slot strong").forEach(function (node) {
+    document.querySelectorAll("#scoreboard .nust-podium-slot strong, #scoreboard .nust-podium-slot em").forEach(function (node) {
       if (node.clientWidth < 8 || node.clientHeight < 8) return;
-      node.style.display = "flex";
-      node.style.whiteSpace = "nowrap";
       node.style.letterSpacing = "0";
       node.style.lineHeight = "1";
-      node.style.transform = "none";
+      node.style.whiteSpace = "nowrap";
       var size = parseFloat(getComputedStyle(node).fontSize) || 14;
       node.style.fontSize = size + "px";
-      while (node.scrollWidth > node.clientWidth + 1 && size > 8) {
+      var guard = 0;
+      while ((node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1) && size > 8 && guard < 40) {
         size -= 0.5;
         node.style.fontSize = size + "px";
+        guard += 1;
       }
     });
   }
@@ -250,5 +250,6 @@
     limitStandings();
     fitPodiumNames();
     setTimeout(fitPodiumNames, 400);
+    window.addEventListener("resize", fitPodiumNames);
   });
 })();
