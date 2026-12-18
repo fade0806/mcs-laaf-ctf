@@ -3185,7 +3185,7 @@ body.sentinel-theme #scoreboard > .col-md-12 h3 {
 
 .nust-directory-head,
 .nust-directory {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem;
 }
 
 .nust-standings-head {
@@ -3373,7 +3373,7 @@ body.sentinel-theme h3 .badge.bg-primary {
 
 .nust-directory-head,
 .nust-directory {
-  grid-template-columns: minmax(180px, 1.5fr) minmax(160px, 1fr) minmax(140px, 0.8fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem;
 }
 
 .nust-standings-head span:last-child,
@@ -3596,18 +3596,19 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-directory-head.nust-standings-head,
 .nust-directory.nust-standing {
   display: grid !important;
-  grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem !important;
-  column-gap: 1.25rem !important;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem !important;
+  column-gap: 1rem !important;
   align-items: center !important;
-  padding-right: 1.35rem !important;
-  padding-left: 1.35rem !important;
+  padding-right: 1.5rem !important;
+  padding-left: 1.5rem !important;
   clip-path: none !important;
   border-left: 0 !important;
 }
 
 .nust-directory-head.nust-standings-head {
   padding-top: 0 !important;
-  padding-bottom: 0.45rem !important;
+  padding-bottom: 0.5rem !important;
+  letter-spacing: 0.08em !important;
 }
 
 .nust-directory.nust-standing {
@@ -3615,32 +3616,30 @@ body[data-path="/user"] .jumbotron h1::after {
   padding-bottom: 0.95rem !important;
 }
 
-.nust-directory-head span,
+.nust-directory-head > span,
 .nust-directory > span {
+  display: block !important;
+  width: 100% !important;
   min-width: 0;
-  width: 100%;
+  margin: 0 !important;
 }
 
-.nust-directory .nust-rank,
-.nust-directory-head span:nth-child(1) {
+.nust-directory-head > .nust-rank,
+.nust-directory > .nust-rank {
   text-align: center !important;
-  justify-self: stretch;
-  font-variant-numeric: tabular-nums;
 }
 
-.nust-directory .nust-name,
-.nust-directory-head span:nth-child(2) {
+.nust-directory-head > .nust-name,
+.nust-directory > .nust-name {
   text-align: left !important;
-  justify-self: stretch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.nust-directory .nust-points,
-.nust-directory-head span:nth-child(3) {
+.nust-directory-head > .nust-points,
+.nust-directory > .nust-points {
   text-align: right !important;
-  justify-self: stretch;
   font-variant-numeric: tabular-nums;
 }
 

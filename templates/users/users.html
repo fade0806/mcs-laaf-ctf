@@ -16,9 +16,9 @@
     {% endwith %}
 
     <div class="nust-standings-head nust-directory-head">
-      <span>{% trans %}Rank{% endtrans %}</span>
-      <span>{% trans %}User{% endtrans %}</span>
-      <span>{% trans %}Score{% endtrans %}</span>
+      <span class="nust-rank">{% trans %}Rank{% endtrans %}</span>
+      <span class="nust-name">{% trans %}User{% endtrans %}</span>
+      <span class="nust-points">{% trans %}Score{% endtrans %}</span>
     </div>
 
     {% for user in users.items %}
