@@ -3418,15 +3418,27 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slots {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 0.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  width: min(1080px, 100%);
+  margin: 0 auto;
 }
 
 .nust-podium-slot {
   position: relative;
-  width: min(340px, 32%);
+  width: 100%;
+}
+
+.nust-podium-slot.is-1 { grid-column: 2; margin-top: 0; }
+.nust-podium-slot.is-2 { grid-column: 1; margin-top: 64px; }
+.nust-podium-slot.is-3 { grid-column: 3; margin-top: 118px; }
+
+@media (max-width: 800px) {
+  .nust-podium-slots { gap: 0.35rem; }
+  .nust-podium-slot.is-2 { margin-top: 28px; }
+  .nust-podium-slot.is-3 { margin-top: 52px; }
 }
 
 .nust-podium-slot .card {

@@ -64,7 +64,6 @@
       </template>
 
       <p class="nust-empty" x-show="!standings.length">{% trans %}Scoreboard is empty{% endtrans %}</p>
-      <p class="nust-empty" x-show="standings.length && standings.filter(i => activeBracket ? i.bracket_id==activeBracket : true).length <= 3">Places after third appear in the list below.</p>
     </div>
   </section>
 {% endblock %}
