@@ -23,6 +23,9 @@
           <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
         {% endif %}
         <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
+        {% if authed() and is_admin() %}
+          <a class="nav-link" href="{{ url_for('admin.view') }}">{% trans %}Admin{% endtrans %}</a>
+        {% endif %}
       </nav>
       <div class="sentinel-nav-auth">
         {% if authed() %}
@@ -33,25 +36,13 @@
             </svg>
             <span class="nust-unread" x-data x-show="$store.unread_count > 0" x-text="$store.unread_count" x-cloak></span>
           </a>
-          <div class="relative">
-            <button type="button" class="nav-link sentinel-user" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
-                <path d="M5.2 19.2c1.3-3 3.7-4.4 6.8-4.4s5.5 1.4 6.8 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-              </svg>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end sentinel-pop">
-              <li><span class="dropdown-item nust-account-email">{{ User.email }}</span></li>
-              {% if is_admin() %}
-                <li><a class="dropdown-item" href="{{ url_for('admin.view') }}">{% trans %}Admin Panel{% endtrans %}</a></li>
-              {% endif %}
-              {% if Configs.user_mode == 'teams' %}
-                <li><a class="dropdown-item" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a></li>
-              {% endif %}
-              <li><a class="dropdown-item" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a></li>
-            </ul>
-          </div>
+          {% if Configs.user_mode == 'teams' %}
+            <a class="nav-link {{ 'is-on' if path == '/team' else '' }}" href="{{ url_for('teams.private') }}">{% trans %}Team{% endtrans %}</a>
+          {% endif %}
+          {% if is_admin() %}
+            <a class="nav-link {{ 'is-on' if path.startswith('/settings') else '' }}" href="{{ url_for('views.settings') }}">{% trans %}Settings{% endtrans %}</a>
+          {% endif %}
+          <a class="nav-link" href="{{ url_for('auth.logout') }}">{% trans %}Logout{% endtrans %}</a>
         {% else %}
           {% if registration_visible() %}
             <a class="nav-link" href="{{ url_for('auth.register') }}">{% trans %}Register{% endtrans %}</a>
