@@ -3425,10 +3425,15 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot {
   position: relative;
+  z-index: 0;
   flex: 29 1 0;
   width: auto;
   min-width: 0;
   margin: 0;
+  overflow: hidden;
+  background: #07090f;
+  border: 1px solid rgba(242, 45, 61, 0.45);
+  border-radius: 18px;
 }
 
 .nust-podium-slot.is-1,
@@ -3448,6 +3453,8 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot .card {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: auto;
@@ -3469,6 +3476,7 @@ body[data-path="/user"] .jumbotron h1::after {
   text-align: center;
   text-shadow: none;
   white-space: nowrap;
+  z-index: 3;
 }
 
 .nust-podium-slot strong {
@@ -3495,9 +3503,9 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-podium-slot .dp {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   left: 50%;
-  width: 26%;
+  width: 34%;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
@@ -3505,9 +3513,9 @@ body[data-path="/user"] .jumbotron h1::after {
   pointer-events: none;
 }
 
-.nust-podium-slot.is-1 .dp { top: 42.5%; width: 26%; }
-.nust-podium-slot.is-2 .dp { top: 42.5%; width: 26%; }
-.nust-podium-slot.is-3 .dp { top: 38.7%; width: 25%; }
+.nust-podium-slot.is-1 .dp { top: 40.2%; width: 34%; }
+.nust-podium-slot.is-2 .dp { top: 40.2%; width: 34%; }
+.nust-podium-slot.is-3 .dp { top: 36.2%; width: 33%; }
 
 .nust-dp > img {
   display: block;
