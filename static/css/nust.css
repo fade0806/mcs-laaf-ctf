@@ -3494,18 +3494,18 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-podium-slot em {
-  left: 36%;
-  right: 16%;
-  font-size: clamp(0.66rem, 1vw, 0.88rem);
+  left: 30%;
+  right: 26%;
+  font-size: clamp(0.72rem, 1.05vw, 0.95rem);
   text-shadow: 0 1px 2px #000, 0 0 6px #000;
 }
 
 .nust-podium-slot.is-1 strong { top: 80%; background: none; }
-.nust-podium-slot.is-1 em { top: 86%; background: none; }
+.nust-podium-slot.is-1 em { top: 89.2%; background: none; }
 .nust-podium-slot.is-2 strong { top: 83.6%; background: none; }
-.nust-podium-slot.is-2 em { top: 91.2%; background: none; }
+.nust-podium-slot.is-2 em { top: 91.4%; background: none; }
 .nust-podium-slot.is-3 strong { top: 75.4%; background: none; }
-.nust-podium-slot.is-3 em { top: 85.4%; background: none; }
+.nust-podium-slot.is-3 em { top: 85.6%; background: none; }
 
 .nust-podium-slot .dp {
   position: absolute;
@@ -3515,6 +3515,7 @@ body[data-path="/user"] .jumbotron h1::after {
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -3637,7 +3638,6 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-podium-slot strong {
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 body.sentinel-theme .modal .submit-row {

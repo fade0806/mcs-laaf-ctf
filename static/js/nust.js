@@ -120,10 +120,12 @@
 
   function fitPodiumNames() {
     document.querySelectorAll("#scoreboard .nust-podium-slot strong").forEach(function (node) {
-      var size = 16;
+      if (node.clientWidth < 8) return;
+      node.style.letterSpacing = "0";
+      var size = parseFloat(getComputedStyle(node).fontSize) || 14;
       node.style.fontSize = size + "px";
-      while (node.scrollWidth > node.clientWidth && size > 9) {
-        size -= 1;
+      while (node.scrollWidth > node.clientWidth + 1 && size > 5) {
+        size -= 0.25;
         node.style.fontSize = size + "px";
       }
     });

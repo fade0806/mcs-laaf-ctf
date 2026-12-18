@@ -31,7 +31,7 @@
               <img class="badge" x-show="index === 1" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-2.webp') }}" alt="">
               <img class="badge" x-show="index === 2" src="{{ url_for('views.themes', theme=Configs.ctf_theme, path='img/place-3.webp') }}" alt="">
               <strong x-text="standing.name"></strong>
-              <em><span x-text="standing.score"></span> PTS</em>
+              <em x-text="standing.score"></em>
             </div>
           </template>
         </div>
