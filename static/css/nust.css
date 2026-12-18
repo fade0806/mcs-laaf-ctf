@@ -2591,3 +2591,167 @@ body.sentinel-theme .sentinel-brand-mark {
 body.sentinel-theme .sentinel-footer {
   margin-top: 0;
 }
+
+/* Public pages that still use core templates: keep the dark field, not the white CTFd panels. */
+body.sentinel-theme .jumbotron {
+  background: transparent !important;
+  color: #f4f6fa !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0.4rem;
+  padding: 1.6rem 0 0.8rem;
+}
+
+body.sentinel-theme .jumbotron h1,
+body.sentinel-theme .jumbotron h2 {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+body.sentinel-theme .container,
+body.sentinel-theme .container-fluid {
+  color: #f4f6fa;
+}
+
+body.sentinel-theme .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e7edf6;
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-hover-bg: rgba(242, 45, 61, 0.1);
+  --bs-table-hover-color: #fff;
+  color: #e7edf6;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.sentinel-theme .table > :not(caption) > * > * {
+  background: transparent !important;
+  color: #e7edf6;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+body.sentinel-theme .table thead th {
+  color: #9aa3b2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.sentinel-theme a {
+  color: #8ec8ff;
+}
+
+body.sentinel-theme a:hover {
+  color: #fff;
+}
+
+body.sentinel-theme .sentinel-nav a,
+body.sentinel-theme .nust-action,
+body.sentinel-theme .nust-hero a {
+  color: inherit;
+}
+
+body.sentinel-theme .text-muted,
+body.sentinel-theme .text-secondary,
+body.sentinel-theme small {
+  color: #9aa3b2 !important;
+}
+
+body.sentinel-theme .form-control,
+body.sentinel-theme .form-select,
+body.sentinel-theme textarea,
+body.sentinel-theme .input-group-text {
+  background: #0b0d12 !important;
+  color: #f4f6fa !important;
+  border: 1px solid rgba(242, 45, 61, 0.45) !important;
+  box-shadow: none !important;
+}
+
+body.sentinel-theme .form-control:focus,
+body.sentinel-theme .form-select:focus {
+  border-color: #f22d3d !important;
+}
+
+body.sentinel-theme .btn-primary,
+body.sentinel-theme .btn-success,
+body.sentinel-theme button.btn-primary,
+body.sentinel-theme input.btn-primary,
+body.sentinel-theme input[type="submit"] {
+  background: linear-gradient(112deg, #a91427, #ed293b 58%, #ff4652) !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-weight: 700;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+body.sentinel-theme .btn-outline-secondary,
+body.sentinel-theme .btn-secondary,
+body.sentinel-theme .btn-dark,
+body.sentinel-theme .btn-outline-primary {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(242, 45, 61, 0.75) !important;
+}
+
+body.sentinel-theme .nav-pills .nav-link,
+body.sentinel-theme .nav-tabs .nav-link {
+  color: #d7dbe3;
+  background: transparent;
+  border-color: transparent;
+}
+
+body.sentinel-theme .nav-pills .nav-link.active,
+body.sentinel-theme .nav-tabs .nav-link.active {
+  color: #fff;
+  background: rgba(242, 45, 61, 0.85);
+  border-color: transparent;
+}
+
+body.sentinel-theme .card,
+body.sentinel-theme .list-group-item,
+body.sentinel-theme .modal-content,
+body.sentinel-theme .dropdown-menu,
+body.sentinel-theme .alert,
+body.sentinel-theme .bg-white,
+body.sentinel-theme .bg-light,
+body.sentinel-theme .bg-body {
+  background: #10131a !important;
+  color: #f4f6fa !important;
+  border-color: rgba(242, 45, 61, 0.35) !important;
+}
+
+body.sentinel-theme .dropdown-item {
+  color: #f4f6fa;
+}
+
+body.sentinel-theme .dropdown-item:hover {
+  background: rgba(242, 45, 61, 0.16);
+  color: #fff;
+}
+
+body.sentinel-theme button.challenge-button,
+body.sentinel-theme .challenge-button {
+  background: #10131a !important;
+  color: #f4f6fa !important;
+  border: 1px solid rgba(242, 45, 61, 0.5) !important;
+  box-shadow: none !important;
+}
+
+body.sentinel-theme button.challenge-button span,
+body.sentinel-theme .challenge-button span {
+  color: #f4f6fa !important;
+}
+
+body.sentinel-theme .close,
+body.sentinel-theme .btn-close {
+  filter: invert(1);
+}
+
+body.sentinel-theme hr {
+  border-color: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
