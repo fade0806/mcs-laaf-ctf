@@ -3811,12 +3811,13 @@ body[data-path="/user"] .jumbotron h1::after {
 
 .nust-directory-head > .nust-rank,
 .nust-directory > .nust-rank {
-  text-align: center !important;
+  text-align: left !important;
+  font-variant-numeric: tabular-nums;
 }
 
 .nust-directory-head > .nust-name,
 .nust-directory > .nust-name {
-  text-align: left !important;
+  text-align: center !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

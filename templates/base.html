@@ -113,6 +113,7 @@
 
 {% include "components/notifications.html" %}
 
+{% if not is_admin() %}
 <script>
   (function () {
     function unlink(node) {
@@ -132,6 +133,7 @@
     });
   })();
 </script>
+{% endif %}
 
 {% block scripts %}
   {{ Assets.js("assets/js/page.js") }}
