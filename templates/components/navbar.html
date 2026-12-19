@@ -10,17 +10,20 @@
         </span>
       </a>
       <nav class="sentinel-nav-links" aria-label="Primary">
-        {% if authed() and is_admin() %}
+        {% set account_vis = Configs.account_visibility or 'public' %}
+        {% set score_vis = Configs.score_visibility or 'public' %}
+        {% set show_accounts = account_vis == 'public' or (account_vis == 'private' and authed()) or is_admin() %}
+        {% set show_scores = score_vis == 'public' or (score_vis == 'private' and authed()) or is_admin() %}
+        {% if show_accounts %}
           <a class="nav-link {{ 'is-on' if path.startswith('/users') else '' }}" href="{{ url_for('users.listing') }}">{% trans %}Users{% endtrans %}</a>
-          <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
-          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
-          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
-        {% else %}
-          {% if Configs.account_visibility != 'admins' and Configs.score_visibility != 'admins' %}
-            <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+          {% if Configs.user_mode == 'teams' %}
+            <a class="nav-link {{ 'is-on' if path.startswith('/teams') else '' }}" href="{{ url_for('teams.listing') }}">{% trans %}Teams{% endtrans %}</a>
           {% endif %}
-          <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
         {% endif %}
+        {% if show_scores %}
+          <a class="nav-link {{ 'is-on' if path.startswith('/scoreboard') else '' }}" href="{{ url_for('scoreboard.listing') }}">{% trans %}Scoreboard{% endtrans %}</a>
+        {% endif %}
+        <a class="nav-link {{ 'is-on' if path.startswith('/challenges') else '' }}" href="{{ url_for('challenges.listing') }}">{% trans %}Challenges{% endtrans %}</a>
         {% for page in Plugins.user_menu_pages %}
           <a class="nav-link" href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}"{% endif %}>{{ page.title }}</a>
         {% endfor %}

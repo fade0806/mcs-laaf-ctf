@@ -3781,11 +3781,11 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-directory-head.nust-standings-head,
 .nust-directory.nust-standing {
   display: grid !important;
-  grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem !important;
-  column-gap: 1rem !important;
+  grid-template-columns: 4.25rem minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 1.2fr) 4.25rem !important;
+  column-gap: 1.75rem !important;
   align-items: center !important;
-  padding-right: 1.5rem !important;
-  padding-left: 1.5rem !important;
+  padding-right: 1.4rem !important;
+  padding-left: 1.4rem !important;
   clip-path: none !important;
   border-left: 0 !important;
 }
@@ -3816,8 +3816,12 @@ body[data-path="/user"] .jumbotron h1::after {
 }
 
 .nust-directory-head > .nust-name,
-.nust-directory > .nust-name {
-  text-align: center !important;
+.nust-directory > .nust-name,
+.nust-directory-head > .nust-aff,
+.nust-directory > .nust-aff,
+.nust-directory-head > .nust-country,
+.nust-directory > .nust-country {
+  text-align: left !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3836,6 +3840,17 @@ body[data-path="/user"] .jumbotron h1::after {
 .nust-directory > .nust-points {
   text-align: right !important;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .nust-directory-head.nust-standings-head,
+  .nust-directory.nust-standing {
+    grid-template-columns: 2rem minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) 2.6rem !important;
+    column-gap: 0.55rem !important;
+    padding-right: 0.7rem !important;
+    padding-left: 0.7rem !important;
+    font-size: 0.78rem;
+  }
 }
 
 .sentinel-pop {

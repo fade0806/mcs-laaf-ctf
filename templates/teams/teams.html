@@ -16,8 +16,10 @@
     {% endwith %}
 
     <div class="nust-standings-head nust-directory-head">
-      <span class="nust-rank">{% trans %}Rank{% endtrans %}</span>
+      <span class="nust-rank">{% trans %}Place{% endtrans %}</span>
       <span class="nust-name">{% trans %}Team{% endtrans %}</span>
+      <span class="nust-aff">{% trans %}Affiliation{% endtrans %}</span>
+      <span class="nust-country">{% trans %}Country{% endtrans %}</span>
       <span class="nust-points">{% trans %}Score{% endtrans %}</span>
     </div>
 
@@ -25,6 +27,8 @@
       <article class="nust-standing nust-directory" data-id="{{ team.id }}">
         <span class="nust-rank">—</span>
         <span class="nust-name">{% if is_admin() %}<a href="{{ url_for('teams.public', team_id=team.id) }}">{{ team.name }}</a>{% else %}{{ team.name }}{% endif %}</span>
+        <span class="nust-aff">{{ team.affiliation or "—" }}</span>
+        <span class="nust-country">{{ team.country or "—" }}</span>
         <span class="nust-points">0</span>
       </article>
     {% else %}

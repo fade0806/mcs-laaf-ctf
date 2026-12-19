@@ -35,6 +35,7 @@ BANNED_SVG = {
     "animate",
     "animatetransform",
     "use",
+    "style",
 }
 
 
@@ -44,12 +45,19 @@ def _folder():
     return path
 
 
-def _path(team_id):
+def _paths(team_id):
     folder = _folder()
-    for name in os.listdir(folder):
-        if name.startswith(f"{team_id}."):
-            return os.path.join(folder, name)
-    return None
+    prefix = f"{int(team_id)}."
+    return [
+        os.path.join(folder, name)
+        for name in os.listdir(folder)
+        if name.startswith(prefix)
+    ]
+
+
+def _path(team_id):
+    found = _paths(team_id)
+    return found[0] if found else None
 
 
 def _local(tag):
@@ -131,8 +139,7 @@ def load(app):
             data = _svg_bytes(data)
             if not data:
                 abort(400)
-        old = _path(team.id)
-        if old:
+        for old in _paths(team.id):
             os.remove(old)
         dest = os.path.join(_folder(), f"{team.id}.{ext}")
         with open(dest, "wb") as handle:
@@ -145,5 +152,8 @@ def load(app):
         if not path:
             abort(404)
         if path.endswith(".svg"):
-            return send_file(path, mimetype="image/svg+xml")
+            response = send_file(path, mimetype="image/svg+xml")
+            response.headers["Content-Security-Policy"] = "default-src 'none'; style-src 'none'; sandbox"
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            return response
         return send_file(path)
