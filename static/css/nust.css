@@ -3052,6 +3052,10 @@ body.sentinel-theme .challenges-row > [class*="col-"] {
   padding: 0 !important;
 }
 
+body.sentinel-theme .challenge-inner {
+  display: contents;
+}
+
 body.sentinel-theme button.challenge-button {
   position: relative;
   display: grid !important;
