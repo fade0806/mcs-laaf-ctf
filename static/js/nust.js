@@ -135,6 +135,34 @@
     });
   }
 
+  function dressChallenges() {
+    var board = document.getElementById("challenges-board");
+    if (!board) return;
+    board.querySelectorAll(".category-header").forEach(function (header) {
+      if (header.querySelector(".nust-target-count")) return;
+      var row = header.parentElement;
+      var count = row ? row.querySelectorAll(".challenge-button").length : 0;
+      var label = document.createElement("span");
+      label.className = "nust-target-count";
+      label.textContent = count + (count === 1 ? " TARGET" : " TARGETS");
+      header.appendChild(label);
+    });
+    applyChallengeFilters();
+  }
+
+  function applyChallengeFilters() {
+    var active = document.querySelector('[data-chal-filter="active"]');
+    var captured = document.querySelector('[data-chal-filter="captured"]');
+    if (!active || !captured) return;
+    var showActive = active.classList.contains("is-on");
+    var showCaptured = captured.classList.contains("is-on");
+    document.querySelectorAll("#challenges-board .challenge-button").forEach(function (button) {
+      var solved = button.classList.contains("solved-challenge") || button.classList.contains("challenge-solved");
+      var wrap = button.closest("[class*='col-']") || button.parentElement;
+      if (wrap) wrap.hidden = solved ? !showCaptured : !showActive;
+    });
+  }
+
   function fillDirectory() {
     var sheet = document.querySelector(".nust-sheet[data-directory]");
     if (!sheet) return;
@@ -240,12 +268,23 @@
     if (limit) limit.addEventListener("change", limitStandings);
     loadTeamMeta();
     fillDirectory();
+    dressChallenges();
+    var filters = document.querySelector(".nust-chal-filters");
+    if (filters) {
+      filters.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-chal-filter]");
+        if (!button) return;
+        button.classList.toggle("is-on");
+        applyChallengeFilters();
+      });
+    }
     var main = document.querySelector("main");
     if (!main) return;
     new MutationObserver(function () {
       drawLocal();
       limitStandings();
       fitPodiumNames();
+      dressChallenges();
     }).observe(main, { childList: true, subtree: true });
     limitStandings();
     fitPodiumNames();
