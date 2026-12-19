@@ -24,7 +24,7 @@
     {% for user in users.items %}
       <article class="nust-standing nust-directory" data-id="{{ user.id }}">
         <span class="nust-rank">—</span>
-        <span class="nust-name">{{ user.name }}</span>
+        <span class="nust-name">{% if is_admin() %}<a href="{{ url_for('users.public', user_id=user.id) }}">{{ user.name }}</a>{% else %}{{ user.name }}{% endif %}</span>
         <span class="nust-points">0</span>
       </article>
     {% else %}

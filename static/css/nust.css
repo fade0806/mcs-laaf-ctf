@@ -3630,6 +3630,15 @@ body[data-path="/user"] .jumbotron h1::after {
   white-space: nowrap;
 }
 
+.nust-directory > .nust-name a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.nust-directory > .nust-name a:hover {
+  color: #8ec8ff;
+}
+
 .nust-directory-head > .nust-points,
 .nust-directory > .nust-points {
   text-align: right !important;

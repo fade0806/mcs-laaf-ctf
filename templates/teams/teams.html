@@ -24,7 +24,7 @@
     {% for team in teams.items %}
       <article class="nust-standing nust-directory" data-id="{{ team.id }}">
         <span class="nust-rank">—</span>
-        <span class="nust-name">{{ team.name }}</span>
+        <span class="nust-name">{% if is_admin() %}<a href="{{ url_for('teams.public', team_id=team.id) }}">{{ team.name }}</a>{% else %}{{ team.name }}{% endif %}</span>
         <span class="nust-points">0</span>
       </article>
     {% else %}
