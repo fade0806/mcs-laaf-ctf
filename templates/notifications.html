@@ -22,6 +22,7 @@
 {% endblock %}
 
 {% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
   <script>
     (function () {
       function storageKey() {
@@ -33,7 +34,7 @@
         try {
           var raw = localStorage.getItem(storageKey());
           var parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed.map(String) : [];
+          return Array.isArray(parsed) ? parsed.map(Number) : [];
         } catch (e) {
           return [];
         }
@@ -41,48 +42,65 @@
 
       function addReadId(id) {
         var ids = getReadIds();
-        var sid = String(id);
-        if (ids.indexOf(sid) === -1) {
-          ids.push(sid);
+        if (ids.indexOf(id) === -1) {
+          ids.push(id);
           try {
             localStorage.setItem(storageKey(), JSON.stringify(ids));
           } catch (e) {}
         }
       }
 
-      function updateBadge() {
-        var unread = document.querySelectorAll(".nust-note.is-unread").length;
-        if (window.Alpine && Alpine.store) {
-          Alpine.store("unread_count", unread);
+      function counter() {
+        return window.CTFd && CTFd.events && CTFd.events.counter;
+      }
+
+      function publish(count) {
+        if (window.Alpine && Alpine.store) Alpine.store("unread_count", count);
+        if (window.CTFd && CTFd.events && CTFd.events.controller) {
+          CTFd.events.controller.broadcast("counter", { count: count });
         }
       }
 
       function markUnreadNotes() {
-        var read = getReadIds();
+        var box = counter();
+        if (!box || !window.Alpine) return false;
+        getReadIds().forEach(function (id) {
+          if ((box.read.getAll() || []).map(Number).indexOf(id) === -1) box.read.add(id);
+        });
+        var read = (box.read.getAll() || []).map(Number);
         document.querySelectorAll(".nust-note[data-id]").forEach(function (note) {
-          var id = note.dataset.id;
-          if (read.indexOf(id) === -1) {
-            note.classList.add("is-unread");
-          } else {
-            note.classList.remove("is-unread");
-          }
-
+          var id = Number(note.dataset.id);
+          if (read.indexOf(id) === -1) note.classList.add("is-unread");
+          else note.classList.remove("is-unread");
+          if (note.dataset.bound) return;
+          note.dataset.bound = "1";
           note.addEventListener("click", function () {
             if (!note.classList.contains("is-unread")) return;
             addReadId(id);
+            box.read.add(id);
             note.classList.remove("is-unread");
-            updateBadge();
+            var left = (box.unread.getAll() || []).map(Number).filter(function (item) {
+              return item !== id;
+            });
+            box.unread.setAll(left);
+            publish(left.length);
           });
         });
-        updateBadge();
+        var waiting = [];
+        document.querySelectorAll(".nust-note.is-unread").forEach(function (item) {
+          waiting.push(Number(item.dataset.id));
+        });
+        publish(waiting.length);
+        return true;
       }
 
       document.addEventListener("DOMContentLoaded", function () {
-        if (window.Alpine) {
-          markUnreadNotes();
-        } else {
-          document.addEventListener("alpine:initialized", markUnreadNotes, { once: true });
-        }
+        var tries = 0;
+        (function wait() {
+          if (markUnreadNotes() || tries > 20) return;
+          tries += 1;
+          setTimeout(wait, 50);
+        })();
       });
     })();
   </script>
