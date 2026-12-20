@@ -23,24 +23,67 @@
 
 {% block scripts %}
   <script>
-    function markUnreadNotes() {
-      var counter = window.CTFd && CTFd.events && CTFd.events.counter;
-      if (!counter || !window.Alpine) return;
-      var read = counter.read.getAll().map(String);
-      document.querySelectorAll(".nust-note[data-id]").forEach(function (note) {
-        if (read.indexOf(note.dataset.id) === -1) note.classList.add("is-unread");
-        note.addEventListener("click", function () {
-          if (!note.classList.contains("is-unread")) return;
-          counter.read.add(Number(note.dataset.id));
-          note.classList.remove("is-unread");
-          Alpine.store("unread_count", document.querySelectorAll(".nust-note.is-unread").length);
+    (function () {
+      function storageKey() {
+        var userId = (window.init && window.init.userId) || "anon";
+        return "ctfd_read_notifications_" + userId;
+      }
+
+      function getReadIds() {
+        try {
+          var raw = localStorage.getItem(storageKey());
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function addReadId(id) {
+        var ids = getReadIds();
+        var sid = String(id);
+        if (ids.indexOf(sid) === -1) {
+          ids.push(sid);
+          try {
+            localStorage.setItem(storageKey(), JSON.stringify(ids));
+          } catch (e) {}
+        }
+      }
+
+      function updateBadge() {
+        var unread = document.querySelectorAll(".nust-note.is-unread").length;
+        if (window.Alpine && Alpine.store) {
+          Alpine.store("unread_count", unread);
+        }
+      }
+
+      function markUnreadNotes() {
+        var read = getReadIds();
+        document.querySelectorAll(".nust-note[data-id]").forEach(function (note) {
+          var id = note.dataset.id;
+          if (read.indexOf(id) === -1) {
+            note.classList.add("is-unread");
+          } else {
+            note.classList.remove("is-unread");
+          }
+
+          note.addEventListener("click", function () {
+            if (!note.classList.contains("is-unread")) return;
+            addReadId(id);
+            note.classList.remove("is-unread");
+            updateBadge();
+          });
         });
+        updateBadge();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.Alpine) {
+          markUnreadNotes();
+        } else {
+          document.addEventListener("alpine:initialized", markUnreadNotes, { once: true });
+        }
       });
-      Alpine.store("unread_count", document.querySelectorAll(".nust-note.is-unread").length);
-    }
-    document.addEventListener("DOMContentLoaded", function () {
-      if (window.Alpine) markUnreadNotes();
-      else document.addEventListener("alpine:initialized", markUnreadNotes, { once: true });
-    });
+    })();
   </script>
 {% endblock %}
