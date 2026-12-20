@@ -30,28 +30,17 @@
         return "ctfd_read_notifications_" + userId;
       }
 
-      function getReadIds() {
+      function addReadId(id) {
+        var ids = [];
         try {
           var raw = localStorage.getItem(storageKey());
           var parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed.map(Number) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function addReadId(id) {
-        var ids = getReadIds();
-        if (ids.indexOf(id) === -1) {
-          ids.push(id);
-          try {
-            localStorage.setItem(storageKey(), JSON.stringify(ids));
-          } catch (e) {}
-        }
-      }
-
-      function counter() {
-        return window.CTFd && CTFd.events && CTFd.events.counter;
+          if (Array.isArray(parsed)) ids = parsed.map(Number);
+        } catch (e) {}
+        if (ids.indexOf(id) === -1) ids.push(id);
+        try {
+          localStorage.setItem(storageKey(), JSON.stringify(ids));
+        } catch (e) {}
       }
 
       function publish(count) {
@@ -61,43 +50,63 @@
         }
       }
 
-      function markUnreadNotes() {
-        var box = counter();
-        if (!box || !window.Alpine) return false;
-        getReadIds().forEach(function (id) {
-          if ((box.read.getAll() || []).map(Number).indexOf(id) === -1) box.read.add(id);
-        });
-        var read = (box.read.getAll() || []).map(Number);
+      function holdBadge() {
+        var events = window.CTFd && CTFd._functions && CTFd._functions.events;
+        if (!events || !events.eventCount || events._nustHold) return;
+        var previous = events.eventCount;
+        var until = Date.now() + 3000;
+        events.eventCount = function (count) {
+          if (Date.now() < until) count = 0;
+          return previous.call(events, count);
+        };
+        events._nustHold = true;
+      }
+
+      function clearNotifications() {
+        var box = window.CTFd && CTFd.events && CTFd.events.counter;
+        if (!box || !window.Alpine || !CTFd.fetch) return false;
+        var read = (box.read.getAll() || []).slice();
+        var seen = read.map(Number);
         document.querySelectorAll(".nust-note[data-id]").forEach(function (note) {
           var id = Number(note.dataset.id);
-          if (read.indexOf(id) === -1) note.classList.add("is-unread");
-          else note.classList.remove("is-unread");
-          if (note.dataset.bound) return;
-          note.dataset.bound = "1";
-          note.addEventListener("click", function () {
-            if (!note.classList.contains("is-unread")) return;
+          addReadId(id);
+          if (seen.indexOf(id) === -1) {
+            read.push(id);
+            seen.push(id);
+          }
+          note.classList.remove("is-unread");
+        });
+        var last = box.read.getLast();
+        box.read.setAll(read);
+        if (box.unread.readAll) box.unread.readAll();
+        else box.unread.setAll([]);
+        holdBadge();
+        publish(0);
+        CTFd.fetch("/api/v1/notifications?since_id=" + last).then(function (response) {
+          return response.json();
+        }).then(function (body) {
+          var latest = (box.read.getAll() || []).slice();
+          var known = latest.map(Number);
+          (body.data || []).forEach(function (note) {
+            var id = Number(note.id);
             addReadId(id);
-            box.read.add(id);
-            note.classList.remove("is-unread");
-            var left = (box.unread.getAll() || []).map(Number).filter(function (item) {
-              return item !== id;
-            });
-            box.unread.setAll(left);
-            publish(left.length);
+            if (known.indexOf(id) === -1) {
+              latest.push(id);
+              known.push(id);
+            }
           });
-        });
-        var waiting = [];
-        document.querySelectorAll(".nust-note.is-unread").forEach(function (item) {
-          waiting.push(Number(item.dataset.id));
-        });
-        publish(waiting.length);
+          box.read.setAll(latest);
+          if (box.unread.readAll) box.unread.readAll();
+          else box.unread.setAll([]);
+          publish(0);
+        }).catch(function () {});
         return true;
       }
 
       document.addEventListener("DOMContentLoaded", function () {
         var tries = 0;
         (function wait() {
-          if (markUnreadNotes() || tries > 20) return;
+          if (clearNotifications() || tries > 40) return;
           tries += 1;
           setTimeout(wait, 50);
         })();
